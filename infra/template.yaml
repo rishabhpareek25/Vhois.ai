@@ -1,17 +1,39 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: Vhois.ai waitlist API (Lambda + DynamoDB + HTTP API)
+Description: Vhois.ai waitlist & encrypted contact API (Lambda + DynamoDB + HTTP API + SMTP)
 
 Parameters:
   AdminSecret:
     Type: String
     NoEcho: true
     Default: vhois-admin-dev
-    Description: Admin key for /api/waitlist dashboard routes
+    Description: Admin key for /admin/* dashboard routes and AES-256-GCM key derivation
+  SmtpHost:
+    Type: String
+    Default: smtp.titan.email
+  SmtpPort:
+    Type: String
+    Default: "465"
+  SmtpUsername:
+    Type: String
+    Default: ""
+  SmtpPassword:
+    Type: String
+    NoEcho: true
+    Default: ""
+  SmtpDomain:
+    Type: String
+    Default: vhoisai.in
+  SmtpEnableStarttls:
+    Type: String
+    Default: "false"
+  SmtpNotifyTo:
+    Type: String
+    Default: info@vhoisai.in
 
 Globals:
   Function:
-    Timeout: 15
+    Timeout: 25
     Runtime: nodejs20.x
     MemorySize: 256
 
@@ -21,6 +43,8 @@ Resources:
     Properties:
       TableName: !Sub "${AWS::StackName}-waitlist"
       BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
       AttributeDefinitions:
         - AttributeName: email
           AttributeType: S
@@ -33,6 +57,8 @@ Resources:
     Properties:
       TableName: !Sub "${AWS::StackName}-cc-validation"
       BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
       AttributeDefinitions:
         - AttributeName: submission_id
           AttributeType: S
@@ -65,6 +91,13 @@ Resources:
           TABLE_NAME: !Ref WaitlistTable
           CC_VALIDATION_TABLE_NAME: !Ref CCValidationTable
           ADMIN_SECRET: !Ref AdminSecret
+          SMTP_HOST: !Ref SmtpHost
+          SMTP_PORT: !Ref SmtpPort
+          SMTP_USERNAME: !Ref SmtpUsername
+          SMTP_PASSWORD: !Ref SmtpPassword
+          SMTP_DOMAIN: !Ref SmtpDomain
+          SMTP_ENABLE_STARTTLS_AUTO: !Ref SmtpEnableStarttls
+          SMTP_NOTIFY_TO: !Ref SmtpNotifyTo
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref WaitlistTable
@@ -112,6 +145,24 @@ Resources:
           Properties:
             ApiId: !Ref WaitlistHttpApi
             Path: /api/contact
+            Method: POST
+        GetContact:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WaitlistHttpApi
+            Path: /api/contact
+            Method: GET
+        ImportContact:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WaitlistHttpApi
+            Path: /api/contact/import
+            Method: POST
+        DeleteContact:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WaitlistHttpApi
+            Path: /api/contact/delete
             Method: POST
 
 Outputs:

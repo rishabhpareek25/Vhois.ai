@@ -135,4 +135,8 @@ export function getAllContactInquiries() {
     .all();
 }
 
+export function deleteContactInquiry(id) {
+  return db.prepare(`DELETE FROM contact_inquiries WHERE id = ?`).run(id);
+}
+
 export default db;

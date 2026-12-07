@@ -36,12 +36,27 @@ jobs:
         working-directory: infra
         env:
           ADMIN_SECRET: ${{ secrets.WAITLIST_ADMIN_SECRET || 'vhois-admin-dev' }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.titan.email' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME || '' }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD || '' }}
+          SMTP_DOMAIN: ${{ secrets.SMTP_DOMAIN || 'vhoisai.in' }}
+          SMTP_ENABLE_STARTTLS_AUTO: ${{ secrets.SMTP_ENABLE_STARTTLS_AUTO || 'false' }}
+          SMTP_NOTIFY_TO: ${{ secrets.SMTP_NOTIFY_TO || 'info@vhoisai.in' }}
         run: |
           sam build
           sam deploy \
             --no-confirm-changeset \
             --no-fail-on-empty-changeset \
-            --parameter-overrides "AdminSecret=${ADMIN_SECRET}"
+            --parameter-overrides \
+              "AdminSecret=${ADMIN_SECRET}" \
+              "SmtpHost=${SMTP_HOST}" \
+              "SmtpPort=${SMTP_PORT}" \
+              "SmtpUsername=${SMTP_USERNAME}" \
+              "SmtpPassword=${SMTP_PASSWORD}" \
+              "SmtpDomain=${SMTP_DOMAIN}" \
+              "SmtpEnableStarttls=${SMTP_ENABLE_STARTTLS_AUTO}" \
+              "SmtpNotifyTo=${SMTP_NOTIFY_TO}"
 
       - name: Output API URL
         id: api

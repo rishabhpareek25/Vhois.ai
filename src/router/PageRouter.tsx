@@ -9,6 +9,7 @@ import Blog from "../pages/Blog";
 import Contact from "../pages/Contact";
 import Waitlist from "../pages/Waitlist";
 import WaitlistAdmin from "../pages/WaitlistAdmin";
+import ContactAdmin from "../pages/ContactAdmin";
 import ComingSoon from "../pages/ComingSoon";
 import ForbiddenProductVault from "../pages/ForbiddenProductVault";
 import CallCenterQAValidation from "../pages/CallCenterQAValidation";
@@ -56,6 +57,8 @@ export default function PageRouter() {
       return <ForbiddenProductVault />;
     case "/admin/waitlist":
       return <WaitlistAdmin />;
+    case "/admin/contact":
+      return <ContactAdmin />;
     case "/call-center-qa":
       return <CallCenterQAValidation />;
     case "/agent-intelligence":

@@ -142,7 +142,7 @@ export default function WaitlistAdmin() {
                     </td>
                     <td className="p-4">
                       <div className="flex flex-wrap gap-1 max-w-[200px]">
-                        {row.capabilities.map((c) => (
+                        {(row.capabilities ?? []).map((c) => (
                           <span key={c} className="text-[10px] font-mono px-1.5 py-0.5 rounded border border-void-300 text-void-600">
                             {c}
                           </span>
