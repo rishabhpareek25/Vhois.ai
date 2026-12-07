@@ -118,7 +118,10 @@ function escapeHtml(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function injectRouteHead(templateHtml, { routePath, title, description, ogType = "website" }) {
+function injectRouteHead(
+  templateHtml,
+  { routePath, title, description, ogType = "website", ogImage = OG_IMAGE }
+) {
   const canonicalUrl = routePath === "/" ? `${SITE_URL}/` : `${SITE_URL}${routePath}`;
   let out = templateHtml;
 
@@ -157,9 +160,20 @@ function injectRouteHead(templateHtml, { routePath, title, description, ogType =
   );
   out = out.replace(
     /<meta property="og:image" content="[^"]*"\s*\/?>/,
-    `<meta property="og:image" content="${OG_IMAGE}" />`
+    `<meta property="og:image" content="${escapeAttr(ogImage)}" />`
+  );
+  out = out.replace(
+    /<meta name="twitter:image" content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:image" content="${escapeAttr(ogImage)}" />`
   );
   return out;
+}
+
+function toAbsoluteImageUrl(coverImage) {
+  if (!coverImage) return OG_IMAGE;
+  if (/^https?:\/\//i.test(coverImage)) return coverImage;
+  const normalized = coverImage.startsWith("/") ? coverImage : `/${coverImage}`;
+  return `${SITE_URL}${normalized}`;
 }
 
 async function run() {
@@ -172,6 +186,7 @@ async function run() {
     title: `${post.title} | Vhois AI`,
     description: post.description,
     ogType: "article",
+    ogImage: toAbsoluteImageUrl(post.coverImage),
     priority: "0.8",
     changefreq: "monthly",
     lastmod: post.publishedAt,
@@ -187,6 +202,7 @@ async function run() {
       title: route.title,
       description: route.description,
       ogType: route.ogType || "website",
+      ogImage: route.ogImage || OG_IMAGE,
     });
 
     const finalHtml = withHead.replace(
