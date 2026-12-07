@@ -1,19 +1,19 @@
 ---
-title: "Capturing Offline Conversations: Boardrooms, Bank Branches & In-Person Desks"
-slug: "capturing-offline-conversations-boardrooms-bank-branches"
-description: "Why enterprise conversation intelligence cannot stop at Zoom and phone calls, and how Vhois AI captures physical rooms and branch counters cleanly."
-targetKeyword: "offline conversation intelligence physical rooms"
-category: "Enterprise AI"
-coverImage: "/blog-media/offline-rooms.png"
-directAnswer: "Offline conversation intelligence captures high-stakes spoken discussions in physical conference rooms, bank branches, showrooms, and field visits using a single microphone. Vhois AI strips ambient room echo and lobby chatter, separates multiple in-room speakers by voiceprint, and unifies offline insights alongside digital calls and virtual meetings."
-author: "Vhois AI Editorial Team"
-publishedAt: "2026-12-05"
-readTime: "4 min read"
+title: 'Capturing Offline Conversations: Boardrooms, Bank Branches & In-Person Desks'
+slug: capturing-offline-conversations-boardrooms-bank-branches
+description: Why enterprise conversation intelligence cannot stop at Zoom and phone calls, and how Vhois AI captures physical rooms and branch counters cleanly.
+targetKeyword: offline conversation intelligence physical rooms
+category: Enterprise AI
+coverImage: /blog-media/offline-rooms.png
+directAnswer: Offline conversation intelligence captures high-stakes spoken discussions in physical conference rooms, bank branches, showrooms, and field visits using a single microphone. Vhois AI strips ambient room echo and lobby chatter, separates multiple in-room speakers by voiceprint, and unifies offline insights alongside digital calls and virtual meetings.
+author: VhoisAI Editorial Team
+publishedAt: 2026-12-05
+readTime: 4 min read
 faqs:
-  - question: "Can Vhois AI separate multiple people speaking around a single conference table mic?"
-    answer: "Yes. Vhois AI isolates distinct vocal signatures from a single shared room microphone, separating overlapping discussions into clean speaker lanes."
-  - question: "Why should an organization unify online and offline conversation data?"
-    answer: "Critical customer commitments and leadership decisions happen both on Zoom/calls and across physical desks. Unifying both in one platform prevents fragmented point tools and institutional memory loss."
+  - question: Can Vhois AI separate multiple people speaking around a single conference table mic?
+    answer: Yes. Vhois AI isolates distinct vocal signatures from a single shared room microphone, separating overlapping discussions into clean speaker lanes.
+  - question: Why should an organization unify online and offline conversation data?
+    answer: Critical customer commitments and leadership decisions happen both on Zoom/calls and across physical desks. Unifying both in one platform prevents fragmented point tools and institutional memory loss.
 ---
 
 ## Why 50% of enterprise decisions happen outside Zoom and telephony
