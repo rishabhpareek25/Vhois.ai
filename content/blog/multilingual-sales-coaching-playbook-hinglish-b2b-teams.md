@@ -1,21 +1,21 @@
 ---
-title: "The Multilingual Sales Coaching Playbook: Winning High-Value Deals Across Hindi, Hinglish & English"
-slug: "multilingual-sales-coaching-playbook-hinglish-b2b-teams"
-description: "How Indian B2B sales leaders use multilingual conversation intelligence to shorten rep ramp time, master Hinglish pricing objections, and lift win rates."
-targetKeyword: "Hinglish sales call coaching AI"
-category: "Sales Intelligence"
-coverImage: "/blog-media/multilingual-sales-coaching.jpg"
-directAnswer: "Indian B2B sales teams close more revenue when coaching reflects how buyers actually speak—shifting naturally between English, Hindi, and regional nuances. Multilingual conversation intelligence analyzes 100% of discovery and negotiation calls to benchmark talk-to-listen ratios, capture winning objection responses, and ramp new account executives weeks faster."
-author: "Vhois AI Editorial Team"
-publishedAt: "2026-12-04"
-readTime: "6 min read"
+title: 'The Multilingual Sales Coaching Playbook: Winning High-Value Deals Across Hindi, Hinglish & English'
+slug: multilingual-sales-coaching-playbook-hinglish-b2b-teams
+description: How Indian B2B sales leaders use multilingual conversation intelligence to shorten rep ramp time, master Hinglish pricing objections, and lift win rates.
+targetKeyword: Hinglish sales call coaching AI
+category: Sales Intelligence
+coverImage: /blog-media/multilingual-sales-coaching.jpg
+directAnswer: Indian B2B sales teams close more revenue when coaching reflects how buyers actually speak—shifting naturally between English, Hindi, and regional nuances. Multilingual conversation intelligence analyzes 100% of discovery and negotiation calls to benchmark talk-to-listen ratios, capture winning objection responses, and ramp new account executives weeks faster.
+author: VhoisAI Editorial Team
+publishedAt: 2026-12-04
+readTime: 6 min read
 faqs:
-  - question: "Why do standard English sales playbooks underperform in Indian B2B markets?"
-    answer: "Many Indian enterprise and mid-market buyers evaluate technical specs in English but negotiate trust, budgets, and timelines in Hinglish or regional languages. Coaching tools that miss code-switched nuances fail to capture the real buying signals and hidden objections."
-  - question: "What sales metrics matter most in AI-assisted call coaching?"
-    answer: "Focus on talk-to-listen ratio, discovery question depth, pricing objection handling, multi-threading (how many stakeholders engage on the call), and clear next-step commitments—not vanity call counts."
-  - question: "How fast can conversation intelligence reduce new sales rep ramp time?"
-    answer: "By giving new hires curated playlists of real winning discovery and negotiation calls from top performers—complete with searchable Hinglish transcripts and objection timestamps—sales leaders routinely cut ramp time by 30% to 40%."
+  - question: Why do standard English sales playbooks underperform in Indian B2B markets?
+    answer: Many Indian enterprise and mid-market buyers evaluate technical specs in English but negotiate trust, budgets, and timelines in Hinglish or regional languages. Coaching tools that miss code-switched nuances fail to capture the real buying signals and hidden objections.
+  - question: What sales metrics matter most in AI-assisted call coaching?
+    answer: Focus on talk-to-listen ratio, discovery question depth, pricing objection handling, multi-threading (how many stakeholders engage on the call), and clear next-step commitments—not vanity call counts.
+  - question: How fast can conversation intelligence reduce new sales rep ramp time?
+    answer: By giving new hires curated playlists of real winning discovery and negotiation calls from top performers—complete with searchable Hinglish transcripts and objection timestamps—sales leaders routinely cut ramp time by 30% to 40%.
 ---
 
 Every VP of Sales in India knows the gap between the top 15% of account executives and the rest of the floor. Your top closers do not just read a slide deck better—they listen differently, navigate hierarchy smoothly, and handle tough pricing pushback in natural Hinglish without ever sounding defensive.
