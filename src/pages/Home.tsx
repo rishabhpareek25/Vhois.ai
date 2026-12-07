@@ -4,6 +4,7 @@ import HomeHero from "../components/home/HomeHero";
 import ProblemSolution, { HowItWorksStrip } from "../components/home/ProblemSolution";
 import HomeVerticals from "../components/home/HomeVerticals";
 import HomeClosingCta from "../components/home/HomeClosingCta";
+import HomeFaqSection from "../components/home/HomeFaqSection";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { COMPANY } from "../data/company";
 import JsonLd from "../components/seo/JsonLd";
@@ -61,6 +62,9 @@ export default function Home() {
 
       {/* 8. Verticals */}
       <HomeVerticals />
+
+      {/* 9. Visible FAQ matching FAQPage JSON-LD */}
+      <HomeFaqSection />
 
       <HomeClosingCta />
     </div>

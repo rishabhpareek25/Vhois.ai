@@ -16,6 +16,8 @@ import Button from "../components/ui/Button";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { COMPANY, SOCIAL_LINKS } from "../data/company";
 import { submitContact } from "../lib/contactApi";
+import JsonLd from "../components/seo/JsonLd";
+import { buildBreadcrumbJsonLd } from "../lib/seoConfig";
 
 const USE_CASES = [
   "Call Center / Agent Audit",
@@ -106,6 +108,12 @@ export default function Contact() {
 
   return (
     <div className="relative min-h-[calc(100vh-4rem)] pt-20 sm:pt-24 pb-10 sm:pb-14 bg-gradient-to-b from-white via-[#f8faff] to-white flex items-center">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       {/* Subtle Ambient Light Halo */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[260px] bg-[radial-gradient(ellipse_at_top,rgba(79,70,229,0.06),transparent_72%)] pointer-events-none" />
 

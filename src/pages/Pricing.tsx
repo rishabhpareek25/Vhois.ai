@@ -5,6 +5,8 @@ import Button from "../components/ui/Button";
 import PageHero from "../components/layout/PageHero";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { COMPANY } from "../data/company";
+import JsonLd from "../components/seo/JsonLd";
+import { buildBreadcrumbJsonLd } from "../lib/seoConfig";
 
 const PLANS = [
   {
@@ -38,6 +40,12 @@ export default function Pricing() {
 
   return (
     <div className="min-h-screen pt-28 sm:pt-32 pb-20 bg-gray-50">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Pricing", path: "/pricing" },
+        ])}
+      />
       <div className="page-bleed">
         <PageHero
           eyebrow="Pricing"

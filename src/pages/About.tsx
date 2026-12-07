@@ -28,6 +28,8 @@ import {
 import { usePageMeta } from "../hooks/usePageMeta";
 import { COMPANY } from "../data/company";
 import VhoisBrandLogo from "../components/VhoisBrandLogo";
+import JsonLd from "../components/seo/JsonLd";
+import { buildBreadcrumbJsonLd } from "../lib/seoConfig";
 
 const ORG_STREAMS = [
   { label: "Support Calls", icon: PhoneCall, color: "text-sky-600 bg-sky-50 border-sky-200", dot: "bg-sky-500" },
@@ -220,6 +222,12 @@ export default function About() {
 
   return (
     <div className="min-h-screen bg-white pt-20 sm:pt-24 pb-16 sm:pb-24">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       {/* =========================================================
           1. VISUALLY ALIVE EXECUTIVE HERO (Split: Conviction + Live Org Hub)
          ========================================================= */}
