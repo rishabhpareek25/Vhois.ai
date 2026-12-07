@@ -17,9 +17,9 @@ const footerLinks = {
     // { name: "Waitlist", path: "/waitlist" },
   ],
   Resources: [
-    { name: "Blogs", path: "/blog" },
     { name: "Technology", path: "/technology" },
     { name: "Developers", path: "/developers" },
+    { name: "Insights", path: "/blog" },
   ],
   Legal: [
     { name: "Privacy", path: "/privacy" },
