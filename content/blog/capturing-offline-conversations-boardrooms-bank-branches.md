@@ -27,9 +27,9 @@ When a relationship manager explains policy terms at a branch counter or leaders
 | Environment | Typical Challenge | How Vhois AI Solves It |
 | :--- | :--- | :--- |
 | **Cloud Meetings (Zoom, Teams, Meet)** | Back-to-back calls with zero follow-through | Auto minutes, action owners, and CRM sync |
-| **Contact Centers & Dialers** | High noise, rapid overlap, 2% manual audit | Acoustic Shield + 100% automated QA scoring |
-| **Physical Boardrooms** | 4+ people sharing one tabletop microphone | Multi-voice separation + searchable decision log |
-| **Branch & Field Desks** | Lobby echo, walk-in chatter, compliance gaps | -29 dB noise cut + verified disclosure trail |
+| **Contact Centers & Dialers** | High noise, rapid overlap, 2% manual audit | Noise suppression + 100% automated QA scoring |
+| **Physical Boardrooms** | 4+ people sharing one tabletop microphone | Multi-speaker separation + searchable decision log |
+| **Branch & Field Desks** | Lobby echo, walk-in chatter, compliance gaps | Ambient noise filtering + verified disclosure trail |
 
 ## Consolidating 5 Point Tools Into One Institutional Memory
 

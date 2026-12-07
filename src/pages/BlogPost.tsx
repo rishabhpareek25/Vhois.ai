@@ -25,8 +25,36 @@ import {
 import NotFound from "./NotFound";
 
 function renderInline(text: string): ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g;
+  const parts = text.split(tokenRegex);
   return parts.map((part, idx) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      const isInternal = href.startsWith("/");
+      if (isInternal) {
+        return (
+          <Link
+            key={idx}
+            to={href}
+            className="font-medium text-primary-600 underline decoration-primary-300 underline-offset-2 hover:text-primary-700 hover:decoration-primary-600 transition-colors"
+          >
+            {label}
+          </Link>
+        );
+      }
+      return (
+        <a
+          key={idx}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-primary-600 underline decoration-primary-300 underline-offset-2 hover:text-primary-700 hover:decoration-primary-600 transition-colors"
+        >
+          {label}
+        </a>
+      );
+    }
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
         <strong key={idx} className="font-semibold text-gray-900">
@@ -178,6 +206,47 @@ function MarkdownArticleBody({ markdown }: { markdown: string }) {
       continue;
     }
 
+    // Blockquote
+    if (line.startsWith("> ")) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith("> ")) {
+        quoteLines.push(lines[i].trim().slice(2));
+        i++;
+      }
+      blocks.push(
+        <blockquote
+          key={`bq-${i}`}
+          className="my-6 rounded-2xl border-l-4 border-primary-600 bg-primary-50/40 px-5 py-4 text-base text-gray-800 leading-relaxed"
+        >
+          {renderInline(quoteLines.join(" "))}
+        </blockquote>
+      );
+      continue;
+    }
+
+    // Standalone Markdown image: ![alt](src)
+    const imgMatch = line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      const [, alt, src] = imgMatch;
+      blocks.push(
+        <figure key={`img-${i}`} className="my-7 overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 shadow-sm">
+          <img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            className="w-full aspect-[16/9] object-cover"
+          />
+          {alt && (
+            <figcaption className="px-4 py-2.5 text-xs text-gray-500 bg-white border-t border-gray-100">
+              {alt}
+            </figcaption>
+          )}
+        </figure>
+      );
+      i++;
+      continue;
+    }
+
     // Paragraph
     const paraLines: string[] = [line];
     i++;
@@ -187,6 +256,8 @@ function MarkdownArticleBody({ markdown }: { markdown: string }) {
       !lines[i].startsWith("#") &&
       !lines[i].startsWith("|") &&
       !lines[i].startsWith("- ") &&
+      !lines[i].startsWith("> ") &&
+      !lines[i].trim().startsWith("![") &&
       !/^\d+\.\s/.test(lines[i].trim())
     ) {
       paraLines.push(lines[i].trim());

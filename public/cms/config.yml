@@ -23,7 +23,7 @@ collections:
       - { label: "URL Slug", name: "slug", widget: "string", hint: "Lowercase hyphenated URL, e.g. diarization-first-explained" }
       - { label: "Meta Description (SEO)", name: "description", widget: "text" }
       - { label: "Primary Target Keyword", name: "targetKeyword", widget: "string", required: false }
-      - { label: "Category", name: "category", widget: "select", options: ["Speaker Diarization", "Contact Center QA", "Enterprise AI", "BFSI & Compliance", "Engineering"], default: "Contact Center QA" }
+      - { label: "Category", name: "category", widget: "select", options: ["Buyer Guides", "Enterprise AI", "BFSI & Compliance", "Contact Center QA", "Sales Intelligence", "Speaker Diarization"], default: "Enterprise AI" }
       - { label: "Cover Thumbnail (1200x630)", name: "coverImage", widget: "image", required: false }
       - { label: "Direct Answer (40-60w AEO Box)", name: "directAnswer", widget: "text", hint: "Concise 40-60 word factual summary quoted by Google AI Overviews, ChatGPT & Perplexity." }
       - { label: "Author", name: "author", widget: "string", default: "Vhois AI Editorial Team" }

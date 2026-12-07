@@ -5,7 +5,7 @@ description: "Discover how enterprise contact centers replace 2% manual call sam
 targetKeyword: "100% AI call QA Indian contact centers"
 category: "Contact Center QA"
 coverImage: "/blog-media/ai-call-qa.png"
-directAnswer: "Indian contact centers move from 2% manual sampling to 100% AI call QA by connecting existing telephony or dialers to an automated conversation intelligence pipeline. Every call is purified, speaker-separated, transcribed across Hinglish and regional languages, and scored against custom QA rubrics, compliance rules, and empathy benchmarks automatically."
+directAnswer: "Indian contact centers move from 2% manual sampling to 100% AI call QA by connecting existing telephony or dialers to an automated conversation intelligence platform. Every call is cleaned, speaker-attributed, transcribed across Hinglish and regional languages, and scored against custom QA rubrics, compliance rules, and empathy benchmarks automatically."
 author: "Vhois AI Editorial Team"
 publishedAt: "2026-12-03"
 readTime: "6 min read"

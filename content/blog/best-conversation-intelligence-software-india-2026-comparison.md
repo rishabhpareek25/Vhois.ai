@@ -26,7 +26,7 @@ Most enterprise conversation intelligence tools were designed for US SaaS sales 
 | :--- | :--- | :--- | :--- |
 | **Diarization-first separation** | Yes (separates voices before text) | Text-first or single-channel | None |
 | **Hinglish & Indian regional speech** | Native mid-sentence switching | Limited or English-only | Manual listening |
-| **Noisy call-floor resilience** | Acoustic Noise Shield (+24 dB) | Designed for quiet rooms | Raw uncleaned audio |
+| **Noisy call-floor resilience** | Built-in background noise suppression | Designed for quiet rooms | Raw uncleaned audio |
 | **100% automated QA & compliance** | Built-in scorecards & disclosure checks | Basic sales keywords only | 1% to 2% manual sampling |
 | **Offline rooms & branch desks** | Supported via single room mic | Virtual meetings only | Not supported |
 | **India data residency & isolation** | Single-tenant & India-first options | US/EU default | On-prem silos |

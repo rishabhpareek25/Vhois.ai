@@ -32,13 +32,15 @@ When a standard speech-to-text pipeline transcribes the whole call first and gue
 | **Hinglish & code-switching** | Context breaks across merged sentences | Each speaker lane preserves natural language flow |
 | **QA & compliance trust** | Requires manual audio re-listening | 100% audit-ready with millisecond timestamps |
 
-## How the 5-Layer Vhois Acoustic Pipeline Works
+## What Enterprise Teams Should Look For in Speaker Attribution
 
-1. **Acoustic Noise Shield**: Strips call-floor chatter, traffic horns, and line echo while preserving natural vocal tone (+24 dB clarity lift).
-2. **Instant Voiceprint Lock**: Maps each speaker's pitch and vocal timbre in milliseconds with zero prior voice enrollment.
-3. **Parallel Swimlane Separation**: Splits mixed audio into color-coded speaker lanes before any words are generated.
-4. **Code-Switched Speech Capture**: Captures Hindi, English, Hinglish, and regional speech inside its true speaker lane.
-5. **Automated Business Intelligence**: Feeds clean, attributed dialogue into QA scorecards, compliance checks, sentiment arcs, and CRM updates.
+When evaluating conversation intelligence for real-world Indian operations, focus on five measurable outcomes rather than vendor buzzwords:
+
+1. **Clarity in Noisy Environments**: The system should handle call-floor chatter, traffic noise, and line echo without dropping words or distorting speaker tone.
+2. **Zero-Friction Speaker Identification**: Accurate speaker attribution should work out of the box without requiring employees or customers to pre-record voice samples.
+3. **Clean Interruption Handling**: When a customer interrupts an agent to clarify a fee or timeline, both statements must remain intact and assigned to the right person.
+4. **Natural Multilingual & Code-Switched Flow**: Hindi, English, Hinglish, and regional expressions must stay readable and accurate within each speaker's turn.
+5. **Actionable Downstream Intelligence**: Clean speaker-attributed transcripts should feed directly into [100% automated QA scorecards](/blog/from-2-percent-to-100-percent-ai-call-qa-indian-contact-centers), [BFSI compliance checks](/blog/bfsi-call-compliance-and-hinglish-speech-intelligence-india), sentiment tracking, and CRM summaries.
 
 ## Why Enterprise QA & Legal Teams Demand Attribution Accuracy
 
