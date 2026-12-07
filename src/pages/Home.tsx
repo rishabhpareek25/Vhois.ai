@@ -8,7 +8,9 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { COMPANY } from "../data/company";
 
 import OmnichannelCapture from "../components/home/OmnichannelCapture";
-import LiveTranscriptionDemo from "../components/home/LiveTranscriptionDemo";
+// Temporarily commented out in favor of scroll-driven exploded diarization showcase
+// import LiveTranscriptionDemo from "../components/home/LiveTranscriptionDemo";
+import DiarizationExplodedShowcase from "../components/home/DiarizationExplodedShowcase";
 
 export default function Home() {
   usePageMeta(
@@ -24,8 +26,11 @@ export default function Home() {
       {/* 2. Pipeline animation immediately below the hero */}
       <HowItWorksStrip />
 
-      {/* 3. Interactive live transcription + diarization demo */}
-      <LiveTranscriptionDemo />
+      {/* 3. Interactive live transcription + diarization demo (kept in codebase, commented out) */}
+      {/* <LiveTranscriptionDemo /> */}
+
+      {/* 3. Scroll-driven exploded view of speaker diarization mechanism */}
+      <DiarizationExplodedShowcase />
 
       {/* 4. The Intelligence Gap */}
       <ProblemSolution />

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Instagram, Linkedin, Mail } from "lucide-react";
 import { COMPANY, SOCIAL_LINKS } from "../data/company";
-import AudioWaveformLogo from "./AudioWaveformLogo";
+import VhoisBrandLogo from "./VhoisBrandLogo";
 
 const footerLinks = {
   Product: [
@@ -12,9 +12,9 @@ const footerLinks = {
   ],
   Company: [
     { name: "About", path: "/about" },
-    { name: "Team", path: "/team" },
+    // { name: "Team", path: "/team" },
     { name: "Contact", path: "/contact" },
-    { name: "Waitlist", path: "/waitlist" },
+    // { name: "Waitlist", path: "/waitlist" },
   ],
   Resources: [
     { name: "Technology", path: "/technology" },
@@ -33,12 +33,13 @@ export default function Footer() {
       <div className="page-bleed py-8 sm:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-6 gap-10 lg:gap-8">
           <div className="lg:col-span-2">
-            <Link to="/" className="inline-flex items-center gap-3 mb-3">
-              <AudioWaveformLogo />
-              <div className="flex flex-col leading-none">
-                <span className="font-mono font-bold text-base text-gray-900">{COMPANY.name}</span>
-                <span className="text-[9px] text-gray-500 font-mono mt-1">{COMPANY.domain}</span>
-              </div>
+            <Link to="/" className="inline-flex items-center mb-3 group" aria-label="Vhois AI home">
+              <VhoisBrandLogo
+                variant="full"
+                tone="light"
+                height={40}
+                className="transition-transform duration-200 group-hover:scale-[1.02]"
+              />
             </Link>
             <p className="text-gray-600 text-xs mb-3 max-w-sm leading-relaxed">
               {COMPANY.description}

@@ -2,8 +2,37 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo-dark.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F6F8FC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#060816" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico?v=vhois-brand-6" sizes="48x48" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon-dark.ico?v=vhois-brand-6" sizes="48x48" media="(prefers-color-scheme: dark)" />
+    <link class="favicon favicon-light" rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=vhois-brand-6" media="(prefers-color-scheme: light)" />
+    <link class="favicon favicon-light" rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=vhois-brand-6" media="(prefers-color-scheme: light)" />
+    <link class="favicon favicon-light" rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=vhois-brand-6" media="(prefers-color-scheme: light)" />
+    <link class="favicon favicon-dark" rel="icon" type="image/png" sizes="16x16" href="/favicon-dark-16x16.png?v=vhois-brand-6" media="(prefers-color-scheme: dark)" />
+    <link class="favicon favicon-dark" rel="icon" type="image/png" sizes="32x32" href="/favicon-dark-32x32.png?v=vhois-brand-6" media="(prefers-color-scheme: dark)" />
+    <link class="favicon favicon-dark" rel="icon" type="image/png" sizes="96x96" href="/favicon-dark-96x96.png?v=vhois-brand-6" media="(prefers-color-scheme: dark)" />
+    <link id="vhois-favicon-active" class="favicon favicon-fallback" rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=vhois-brand-6" />
+    <script>
+      (function () {
+        var v = "vhois-brand-6";
+        var sync = function () {
+          var isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var active = document.getElementById("vhois-favicon-active");
+          if (active) {
+            active.href = (isDark ? "/favicon-dark-32x32.png" : "/favicon-32x32.png") + "?v=" + v;
+          }
+        };
+        sync();
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", sync);
+        }
+      })();
+    </script>
+    <link rel="preload" as="image" href="/brand-assets/vhois-thumb-128.png?v=vhois-brand-6" imagesrcset="/brand-assets/vhois-thumb-128.png?v=vhois-brand-6 1x, /brand-assets/vhois-thumb-256.png?v=vhois-brand-6 2x" fetchpriority="high" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png?v=vhois-brand-6" />
     <title>Vhois AI | Conversation Intelligence for Calls & Meetings</title>
     <meta name="description" content="Vhois AI turns calls and meetings into searchable intelligence. 100% call audit for Indian contact centers. Problem: conversations disappear. Solution: auditable speech intelligence." />
     <link rel="canonical" href="https://vhoisai.in/" />

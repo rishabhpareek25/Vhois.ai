@@ -216,7 +216,7 @@ export default function Technology() {
         <div className="text-center">
           <h2 className="font-mono font-bold text-3xl mb-6">Explore the API</h2>
           <p className="text-mist mb-8 max-w-xl mx-auto">
-            API documentation is available during pilot onboarding
+            API documentation is available upon workspace onboarding
           </p>
           <Link to="/developers">
             <Button variant="primary" size="sm">

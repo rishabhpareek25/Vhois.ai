@@ -5,8 +5,8 @@ import Button from "../ui/Button";
 import { COMPANY } from "../../data/company";
 
 const PATHS = [
-  { label: "Contact-center pilot", detail: "QA, compliance, agent scoring", href: "/contact", icon: Zap },
-  { label: "API & platform access", detail: "Join the waitlist", href: "/waitlist", icon: ShieldCheck },
+  { label: "Contact-center deployment", detail: "QA, compliance, agent scoring", href: "/contact", icon: Zap },
+  { label: "API & platform access", detail: "Request a live demo", href: "/contact", icon: ShieldCheck },
 ];
 
 export default function HomeClosingCta() {
@@ -30,7 +30,7 @@ export default function HomeClosingCta() {
               Ready to stop losing intelligence?
             </h2>
             <p className="text-base sm:text-lg text-gray-600 max-w-xl leading-relaxed mb-6">
-              Pilot {COMPANY.name} on your live audio today. Transform your conversations into actionable data.
+              Deploy {COMPANY.name} on your live audio today. Transform your conversations into actionable data.
             </p>
             
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm font-medium text-gray-700">
@@ -45,7 +45,7 @@ export default function HomeClosingCta() {
               const Icon = path.icon;
               return (
                 <Link
-                  key={path.href}
+                  key={path.label}
                   to={path.href}
                   className="group flex items-center justify-between gap-4 p-4 sm:p-5 rounded-xl border border-gray-200 bg-white hover:border-primary-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                 >

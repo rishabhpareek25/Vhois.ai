@@ -128,7 +128,7 @@ export default function Platform() {
         >
           <h2 className="font-sans font-semibold text-2xl text-gray-900 mb-4 tracking-tight">Integrations</h2>
           <p className="text-gray-500 mb-8 max-w-xl mx-auto leading-relaxed">
-            Deploy on AWS today. CRM, dialer, and webhook integrations scoped per pilot.
+            Deploy on AWS today. CRM, dialer, and webhook integrations ready for enterprise rollout.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mb-10">
             {integrations.map((name) => (

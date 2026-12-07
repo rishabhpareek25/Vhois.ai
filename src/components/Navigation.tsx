@@ -2,14 +2,13 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import AudioWaveformLogo from "./AudioWaveformLogo";
-import { COMPANY } from "../data/company";
+import VhoisBrandLogo from "./VhoisBrandLogo";
 
 const navItems = [
-  { name: "Platform", path: "/platform" },
-  { name: "Use Cases", path: "/use-cases" },
+  // { name: "Platform", path: "/platform" },
+  // { name: "Use Cases", path: "/use-cases" },
   { name: "About", path: "/about" },
-  { name: "Team", path: "/team" },
+  // { name: "Team", path: "/team" },
   { name: "Pricing", path: "/pricing" },
   { name: "Contact", path: "/contact" },
 ];
@@ -41,16 +40,13 @@ export default function Navigation() {
       >
         <div className="page-bleed py-2.5">
           <div className="flex items-center justify-between gap-4 min-h-[3.25rem] sm:min-h-14">
-            <Link to="/" className="flex items-center gap-2 group shrink-0">
-              <AudioWaveformLogo />
-              <div className="flex flex-col leading-none">
-                <span className="font-mono font-bold text-base sm:text-lg text-gray-900 tracking-wide">
-                  {COMPANY.name}
-                </span>
-                <span className="text-[9px] sm:text-[10px] text-gray-500 font-mono mt-0.5 hidden xs:block">
-                  {COMPANY.domain}
-                </span>
-              </div>
+            <Link to="/" className="flex items-center group shrink-0" aria-label="Vhois AI home">
+              <VhoisBrandLogo
+                variant="full"
+                tone="light"
+                height={38}
+                className="transition-transform duration-200 group-hover:scale-[1.03]"
+              />
             </Link>
 
             <nav className="hidden lg:flex items-center gap-4 xl:gap-6 min-w-0 flex-1 justify-center">
@@ -84,7 +80,7 @@ export default function Navigation() {
             </nav>
 
             <div className="hidden lg:flex items-center gap-3 shrink-0">
-              <Link to="/waitlist">
+              <Link to="/contact">
                 <motion.span
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.95 }}
@@ -144,7 +140,7 @@ export default function Navigation() {
                   </Link>
                 </motion.div>
               ))}
-              <Link to="/waitlist" onClick={() => setMobileMenuOpen(false)}>
+              <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
                 <span className="inline-block px-6 py-3 bg-primary-600 text-white font-medium rounded-md text-base mt-4 shadow-sm">
                   Request Demo
                 </span>

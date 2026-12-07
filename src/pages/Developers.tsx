@@ -33,8 +33,8 @@ const STACK = [
   },
   {
     icon: Webhook,
-    title: "Integrations (roadmap)",
-    description: "CRM, dialer, and internal stack hooks, scoped per pilot and enterprise engagement.",
+    title: "Integrations",
+    description: "CRM, dialer, and internal stack hooks, built for enterprise deployments.",
   },
 ];
 
@@ -42,7 +42,7 @@ const ROADMAP = [
   "REST API for transcription and conversation intelligence",
   "Webhook events for QA and compliance workflows",
   "SDKs for Python and Node.js",
-  "Sandbox keys for pilot customers",
+  "Sandbox keys for onboarding teams",
 ];
 
 export default function Developers() {
@@ -60,14 +60,14 @@ export default function Developers() {
             <>
               API & integrations
               <br />
-              <span className="text-void-600">in early access.</span>
+              <span className="text-void-600">built for production.</span>
             </>
           }
-          description={`${COMPANY.productSummary} Pilot customers get scoped API access as we expand the developer platform.`}
+          description={`${COMPANY.productSummary} Connect your calls, dialers, and CRMs with production-ready APIs.`}
         >
-          <Link to="/waitlist">
+          <Link to="/contact">
             <Button variant="primary" size="md">
-              Join developer waitlist
+              Request API Access
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </Link>
@@ -113,7 +113,7 @@ GET  /v1/conversations/{id}
 POST /v1/webhooks`}
             </pre>
             <p className="text-xs text-void-700 mt-4">
-              Endpoints and auth are provided during pilot onboarding, not public yet.
+              API keys and onboarding docs are provided directly upon workspace setup.
             </p>
           </motion.div>
 

@@ -85,7 +85,7 @@ function AppContent() {
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="relative min-h-screen bg-white text-gray-900 overflow-x-hidden">
+      <div className="relative min-h-screen bg-white text-gray-900 overflow-x-clip">
         <AnimatedBackground />
         <div className="relative z-10 flex flex-col min-h-screen">
           <AppContent />

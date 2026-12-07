@@ -1,239 +1,446 @@
-import { motion } from "framer-motion";
-import { Laptop, Mic, BrainCircuit, Waves, Database, Users, Bot, User } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Building2,
+  CheckCircle2,
+  MapPin,
+  PhoneCall,
+  Radio,
+  Sparkles,
+  Users,
+  Video,
+} from "lucide-react";
+import VhoisBrandLogo from "../VhoisBrandLogo";
+
+interface ChannelSpec {
+  id: string;
+  title: string;
+  subtitle: string;
+  modeTag: "Online" | "Offline";
+  icon: typeof Video;
+  stroke: string;
+  activeBorder: string;
+  iconBg: string;
+  badgeBg: string;
+  sessionTitle: string;
+  speakers: {
+    name: string;
+    role: string;
+    colorBar: string;
+    dot: string;
+    lock: string;
+    bars: number[];
+  }[];
+  highlightLabel: string;
+  highlightText: string;
+  chips: string[];
+}
+
+const CHANNELS: ChannelSpec[] = [
+  {
+    id: "meetings",
+    title: "Cloud Meetings",
+    subtitle: "Zoom · Teams · Google Meet",
+    modeTag: "Online",
+    icon: Video,
+    stroke: "#4f46e5",
+    activeBorder: "border-primary-500 bg-primary-50/50 shadow-glow-primary",
+    iconBg: "bg-primary-100 text-primary-700",
+    badgeBg: "bg-primary-50 text-primary-700 border-primary-200",
+    sessionTitle: "Q3 Enterprise Renewal · 38m",
+    speakers: [
+      {
+        name: "Account Executive",
+        role: "Voice A",
+        colorBar: "bg-primary-600",
+        dot: "bg-primary-600",
+        lock: "99.3%",
+        bars: [34, 72, 54, 88, 42, 76, 62, 92, 48, 70, 56, 84, 38, 66],
+      },
+      {
+        name: "VP Procurement",
+        role: "Voice B",
+        colorBar: "bg-sky-500",
+        dot: "bg-sky-500",
+        lock: "99.1%",
+        bars: [48, 82, 60, 44, 90, 52, 74, 38, 86, 64, 50, 78, 46, 68],
+      },
+    ],
+    highlightLabel: "Action Synced",
+    highlightText: "Security questionnaire & annual rollout pricing assigned to Ops · Due Friday.",
+    chips: ["Auto Minutes", "Owner Assigned", "CRM Synced"],
+  },
+  {
+    id: "telephony",
+    title: "Calls & Dialers",
+    subtitle: "Contact Centers · SIP · Cloud Voice",
+    modeTag: "Online",
+    icon: PhoneCall,
+    stroke: "#0284c7",
+    activeBorder: "border-sky-500 bg-sky-50/50 shadow-[0_0_24px_rgba(2,132,199,0.16)]",
+    iconBg: "bg-sky-100 text-sky-700",
+    badgeBg: "bg-sky-50 text-sky-700 border-sky-200",
+    sessionTitle: "Support Escalation #4821 · HI↔EN",
+    speakers: [
+      {
+        name: "Customer",
+        role: "Voice A",
+        colorBar: "bg-sky-500",
+        dot: "bg-sky-500",
+        lock: "99.4%",
+        bars: [52, 86, 40, 78, 64, 94, 48, 70, 58, 88, 42, 74, 60, 82],
+      },
+      {
+        name: "Support Agent",
+        role: "Voice B",
+        colorBar: "bg-primary-600",
+        dot: "bg-primary-600",
+        lock: "99.2%",
+        bars: [38, 68, 84, 50, 72, 44, 88, 60, 76, 46, 82, 54, 66, 40],
+      },
+    ],
+    highlightLabel: "QA & Compliance",
+    highlightText: "QA Score 96/100 · Mandatory SLA disclosed · Refund ticket auto-resolved.",
+    chips: ["100% Audited", "Overlap Clean", "HI ↔ EN Auto"],
+  },
+  {
+    id: "rooms",
+    title: "Physical Rooms",
+    subtitle: "Boardrooms · Single Tabletop Mic",
+    modeTag: "Offline",
+    icon: Building2,
+    stroke: "#7c3aed",
+    activeBorder: "border-violet-500 bg-violet-50/50 shadow-[0_0_24px_rgba(124,58,237,0.16)]",
+    iconBg: "bg-violet-100 text-violet-700",
+    badgeBg: "bg-violet-50 text-violet-700 border-violet-200",
+    sessionTitle: "Boardroom B · 4 Voices · 1 Mic",
+    speakers: [
+      {
+        name: "Operations Head",
+        role: "Voice A",
+        colorBar: "bg-violet-600",
+        dot: "bg-violet-600",
+        lock: "99.0%",
+        bars: [44, 78, 62, 90, 48, 84, 54, 70, 86, 42, 76, 58, 80, 46],
+      },
+      {
+        name: "Regional Leads (3)",
+        role: "Voices B–D",
+        colorBar: "bg-emerald-500",
+        dot: "bg-emerald-500",
+        lock: "98.8%",
+        bars: [60, 42, 84, 66, 50, 92, 46, 74, 58, 88, 52, 70, 44, 78],
+      },
+    ],
+    highlightLabel: "Room Separation",
+    highlightText: "4 cross-talking voices cleanly split from a single shared room mic.",
+    chips: ["Room Echo Cut", "4 Voices Split", "Decision Log"],
+  },
+  {
+    id: "field",
+    title: "Branch & Field",
+    subtitle: "Counter Desks · In-Person Visits",
+    modeTag: "Offline",
+    icon: MapPin,
+    stroke: "#059669",
+    activeBorder: "border-emerald-500 bg-emerald-50/50 shadow-[0_0_24px_rgba(5,150,105,0.16)]",
+    iconBg: "bg-emerald-100 text-emerald-700",
+    badgeBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    sessionTitle: "Branch Desk #04 · Walk-in Advisory",
+    speakers: [
+      {
+        name: "Relationship Mgr",
+        role: "Voice A",
+        colorBar: "bg-emerald-500",
+        dot: "bg-emerald-500",
+        lock: "99.1%",
+        bars: [40, 74, 56, 86, 46, 70, 88, 52, 66, 80, 44, 72, 58, 76],
+      },
+      {
+        name: "Walk-in Client",
+        role: "Voice B",
+        colorBar: "bg-sky-500",
+        dot: "bg-sky-500",
+        lock: "98.9%",
+        bars: [54, 84, 48, 72, 62, 90, 40, 76, 52, 82, 46, 68, 56, 74],
+      },
+    ],
+    highlightLabel: "On-Ground Proof",
+    highlightText: "Walk-in KYC explanation verified · Ambient counter chatter removed (-29 dB).",
+    chips: ["Lobby Noise Cut", "KYC Verified", "Zero Paperwork"],
+  },
+];
 
 export default function OmnichannelCapture() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [userLocked, setUserLocked] = useState(false);
+
+  // Subtle auto-cycle across channels until visitor clicks one
+  useEffect(() => {
+    if (userLocked) return;
+    const id = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % CHANNELS.length);
+    }, 4500);
+    return () => window.clearInterval(id);
+  }, [userLocked]);
+
+  const handleSelect = (idx: number) => {
+    setUserLocked(true);
+    setActiveIdx(idx);
+  };
+
+  const active = CHANNELS[activeIdx];
+  // Vertical Y anchors for the 4 left cards inside SVG viewBox 0..340
+  const anchorYs = [42, 128, 212, 298];
+
   return (
-    <section className="relative py-24 sm:py-32 bg-white overflow-hidden border-y border-gray-100">
-      
-      {/* Super clean, minimalistic background mesh */}
+    <section className="relative py-12 sm:py-16 bg-gradient-to-b from-white via-[#f8faff] to-white border-y border-gray-100 overflow-hidden">
+      {/* Subtle Ambient Light */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[600px] bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.04),transparent_70%)]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[420px] bg-[radial-gradient(ellipse,rgba(79,70,229,0.06),rgba(14,165,233,0.03),transparent_70%)]" />
       </div>
 
-      <div className="page-bleed relative z-10">
-        
-        {/* Simple, relatable Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-16 sm:mb-24 px-4"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-50 text-primary-700 text-sm font-bold uppercase tracking-widest mb-6 border border-primary-100">
-            <Users className="w-4 h-4" />
+      <div className="page-bleed relative z-10 max-w-6xl mx-auto">
+        {/* Compact Crisp Header — Designed to Fit Entire Section in 1 Window */}
+        <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-primary-200/80 shadow-sm text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700 mb-3">
+            <Users className="w-3.5 h-3.5 text-primary-600" />
             <span>Omnichannel Diarization</span>
           </div>
-          <h2 className="font-display font-bold text-4xl sm:text-5xl text-gray-900 tracking-tight leading-[1.15] mb-6">
-            Capture Intelligence <span className="text-primary-600">Anywhere.</span>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] text-gray-900 tracking-tight leading-[1.1]">
+            Capture intelligence{" "}
+            <span className="text-gradient">anywhere you speak.</span>
           </h2>
-          <p className="text-lg sm:text-xl text-gray-500 leading-relaxed max-w-2xl mx-auto">
-            A single, unified AI engine that ingests audio from both digital clouds and physical rooms—perfectly separating mixed voices into structured insights.
+          <p className="mt-2 text-sm sm:text-base text-gray-500">
+            Online calls, virtual meetings, physical boardrooms, and branch desks in one unified engine.
           </p>
-        </motion.div>
+        </div>
 
-        {/* The Unified Flow Diagram */}
-        <div className="relative max-w-4xl mx-auto px-4 flex flex-col items-center">
-          
-          {/* LEVEL 1: The Sources */}
-          <div className="flex justify-between w-full max-w-[400px] sm:max-w-[600px] relative z-20">
-            
-            {/* Source 1: Digital */}
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex flex-col items-center group"
-            >
-              <div className="w-40 sm:w-48 h-28 sm:h-32 rounded-3xl bg-white shadow-[0_10px_40px_-10px_rgba(99,102,241,0.15)] border border-indigo-50 p-2 sm:p-3 mb-4 relative overflow-hidden transition-transform group-hover:-translate-y-1">
-                {/* Ultra-clean iOS-style Split Screen */}
-                <div className="flex h-full gap-2 relative">
-                  {/* Left Panel - Bot */}
-                  <div className="flex-1 bg-gradient-to-b from-indigo-50/50 to-indigo-100/30 rounded-2xl relative overflow-hidden flex flex-col items-center justify-center border border-indigo-100/50">
-                     <div className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center mb-2">
-                       <Bot className="w-4 h-4 text-indigo-600" />
-                     </div>
-                     {/* Elegant Voice wave */}
-                     <div className="flex items-end gap-1 h-3">
-                        {[...Array(4)].map((_, j) => (
-                          <motion.div key={j} className="w-1 bg-indigo-500 rounded-full" animate={{height: ["30%","100%","30%"]}} transition={{duration: 0.4 + Math.random(), repeat: Infinity}} />
-                        ))}
-                     </div>
+        {/* =========================================================
+            ONE-WINDOW INTERACTIVE 3-COLUMN ARCHITECTURE
+           ========================================================= */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-0 items-center">
+          {/* LEFT 4 COLS: Interactive Channel Selector Cards */}
+          <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3">
+            {CHANNELS.map((ch, idx) => {
+              const Icon = ch.icon;
+              const isActive = activeIdx === idx;
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  onClick={() => handleSelect(idx)}
+                  className={`group text-left rounded-2xl border p-3 sm:p-3.5 transition-all duration-200 flex items-center gap-3 ${
+                    isActive
+                      ? ch.activeBorder
+                      : "border-gray-200/90 bg-white hover:border-gray-300 shadow-sm"
+                  }`}
+                >
+                  <div
+                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${
+                      isActive ? ch.iconBg : "bg-gray-100 text-gray-600"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  
-                  {/* Right Panel - Customer */}
-                  <div className="flex-1 bg-gradient-to-b from-blue-50/50 to-blue-100/30 rounded-2xl relative overflow-hidden flex flex-col items-center justify-center border border-blue-100/50">
-                     <div className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center mb-2">
-                       <User className="w-4 h-4 text-blue-600" />
-                     </div>
-                     <div className="flex items-end gap-1 h-3">
-                        {[...Array(4)].map((_, j) => (
-                          <motion.div key={j} className="w-1 bg-blue-500 rounded-full" animate={{height: ["30%","100%","30%"]}} transition={{duration: 0.4 + Math.random(), repeat: Infinity}} />
-                        ))}
-                     </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="font-bold text-xs sm:text-sm text-gray-900 truncate">
+                        {ch.title}
+                      </span>
+                      <span
+                        className={`hidden sm:inline-block text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded border ${
+                          ch.modeTag === "Online"
+                            ? "bg-indigo-50 text-indigo-700 border-indigo-200/70"
+                            : "bg-emerald-50 text-emerald-700 border-emerald-200/70"
+                        }`}
+                      >
+                        {ch.modeTag}
+                      </span>
+                    </div>
+                    <p className="text-[10.5px] sm:text-xs text-gray-500 truncate mt-0.5">
+                      {ch.subtitle}
+                    </p>
                   </div>
-                </div>
-              </div>
-              <span className="font-bold text-gray-900 text-sm sm:text-base">Digital Clouds</span>
-              <span className="text-xs text-gray-500 font-medium">Zoom, Teams, Meet</span>
-            </motion.div>
-
-            {/* Source 2: Physical */}
-            <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex flex-col items-center group"
-            >
-              <div className="w-40 sm:w-48 h-28 sm:h-32 rounded-3xl bg-white shadow-[0_10px_40px_-10px_rgba(168,85,247,0.15)] border border-purple-50 p-2 sm:p-3 mb-4 relative overflow-hidden flex items-center justify-center transition-transform group-hover:-translate-y-1">
-                 {/* Premium Glassy Oval Table */}
-                 <div className="w-[90%] h-[75%] rounded-[100px] bg-gradient-to-br from-purple-50/30 to-slate-50 border border-slate-100 flex items-center justify-center relative">
-                    
-                    {/* Central Premium Mic Wrapper */}
-                    <div className="relative w-8 h-8 flex items-center justify-center z-20">
-                       {/* Expanding Premium Radar Rings */}
-                       <motion.div className="absolute inset-0 rounded-full border border-purple-200" animate={{scale:[1,3,3], opacity:[1,1,0]}} transition={{duration: 2.5, repeat: Infinity}} />
-                       <motion.div className="absolute inset-0 rounded-full border border-purple-200" animate={{scale:[1,3,3], opacity:[1,1,0]}} transition={{duration: 2.5, repeat: Infinity, delay: 1.25}} />
-                       
-                       {/* The Mic Icon Background */}
-                       <div className="absolute inset-0 rounded-full bg-white shadow-md border border-purple-100 flex items-center justify-center">
-                          <Mic className="w-4 h-4 text-purple-500" />
-                       </div>
-                    </div>
-
-                    {/* Sales Agent (Top Center) */}
-                    <div className="absolute -top-4 w-8 h-8 rounded-full bg-white border border-indigo-100 flex items-center justify-center z-10 shadow-sm">
-                       <User className="w-4 h-4 text-indigo-600" />
-                    </div>
-
-                    {/* Customer 1 (Bottom Left) */}
-                    <div className="absolute -bottom-3 left-[15%] w-8 h-8 rounded-full bg-white border border-fuchsia-100 flex items-center justify-center z-10 shadow-sm">
-                       <Users className="w-4 h-4 text-fuchsia-600" />
-                    </div>
-
-                    {/* Customer 2 (Bottom Right) */}
-                    <div className="absolute -bottom-3 right-[15%] w-8 h-8 rounded-full bg-white border border-fuchsia-100 flex items-center justify-center z-10 shadow-sm">
-                       <User className="w-4 h-4 text-fuchsia-600" />
-                    </div>
-                 </div>
-              </div>
-              <span className="font-bold text-gray-900 text-sm sm:text-base">Physical Rooms</span>
-              <span className="text-xs text-gray-500 font-medium">Sales, Field Surveys</span>
-            </motion.div>
-            
+                </button>
+              );
+            })}
           </div>
 
-          {/* LEVEL 2: The Connecting "Y" SVG */}
-          <div className="w-[300px] sm:w-[500px] h-[100px] sm:h-[120px] -my-2 sm:-my-4 relative z-10 pointer-events-none">
-            <svg width="100%" height="100%" viewBox="0 0 500 120" preserveAspectRatio="none" className="overflow-visible">
-              {/* Static background lines */}
-              <path d="M 50,0 C 50,60 250,60 250,120" fill="none" stroke="#e5e7eb" strokeWidth="3" strokeLinecap="round" />
-              <path d="M 450,0 C 450,60 250,60 250,120" fill="none" stroke="#e5e7eb" strokeWidth="3" strokeLinecap="round" />
-              
-              {/* Animated Flow - Left */}
-              <motion.path 
-                d="M 50,0 C 50,60 250,60 250,120" 
-                fill="none" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" strokeDasharray="8 8"
-                initial={{ strokeDashoffset: 24 }}
-                animate={{ strokeDashoffset: 0 }}
-                transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-              />
-              
-              {/* Animated Flow - Right */}
-              <motion.path 
-                d="M 450,0 C 450,60 250,60 250,120" 
-                fill="none" stroke="#a855f7" strokeWidth="3" strokeLinecap="round" strokeDasharray="8 8"
-                initial={{ strokeDashoffset: 24 }}
-                animate={{ strokeDashoffset: 0 }}
-                transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+          {/* CENTER 3 COLS: Animated SVG Optical Conduits + Vhois Brand Hub (Desktop) */}
+          <div className="hidden lg:flex lg:col-span-3 items-center justify-center relative h-[340px]">
+            {/* Left-to-Center 4 Curved Signal Pipes + Center-to-Right Output Pipe */}
+            <svg
+              viewBox="0 0 260 340"
+              fill="none"
+              className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
+            >
+              {CHANNELS.map((ch, idx) => {
+                const y = anchorYs[idx];
+                const isActive = activeIdx === idx;
+                const d = `M 0 ${y} C 64 ${y}, 74 170, 130 170`;
+                return (
+                  <g key={ch.id}>
+                    <path
+                      d={d}
+                      stroke={isActive ? ch.stroke : "#e5e7eb"}
+                      strokeOpacity={isActive ? 0.25 : 0.9}
+                      strokeWidth={isActive ? 3.5 : 2}
+                    />
+                    {isActive && (
+                      <motion.path
+                        d={d}
+                        stroke={ch.stroke}
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeDasharray="10 14"
+                        animate={{ strokeDashoffset: [48, 0] }}
+                        transition={{ duration: 1.1, repeat: Infinity, ease: "linear" }}
+                      />
+                    )}
+                  </g>
+                );
+              })}
+
+              {/* Center-to-Right Clean Output Optical Beam */}
+              <path d="M 130 170 L 260 170" stroke="#e0e7ff" strokeWidth="4" />
+              <motion.path
+                d="M 130 170 L 260 170"
+                stroke={active.stroke}
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeDasharray="10 14"
+                animate={{ strokeDashoffset: [48, 0] }}
+                transition={{ duration: 0.95, repeat: Infinity, ease: "linear" }}
               />
             </svg>
+
+            {/* Luminous Vhois Core Hub */}
+            <div className="relative z-10 flex items-center justify-center">
+              <motion.div
+                className="absolute -inset-4 rounded-full border border-dashed border-primary-300/70"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+              />
+              <motion.div
+                className="absolute -inset-2 rounded-full bg-primary-500/10 blur-md"
+                animate={{ scale: [0.95, 1.08, 0.95], opacity: [0.5, 0.9, 0.5] }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <div className="relative w-24 h-24 rounded-full bg-white border border-primary-200 shadow-[0_14px_40px_-10px_rgba(79,70,229,0.28)] flex flex-col items-center justify-center">
+                <VhoisBrandLogo variant="compact" tone="light" height={38} />
+                <span className="text-[8.5px] font-mono font-bold uppercase tracking-widest text-primary-700 mt-1">
+                  ONE CORE
+                </span>
+              </div>
+            </div>
           </div>
 
-          {/* LEVEL 3: Central AI Processor */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative z-20"
-          >
-            {/* Outer Glowing Ring */}
-            <motion.div 
-              className="absolute -inset-4 rounded-full border border-primary-200/50 bg-primary-50/50"
-              animate={{ scale: [1, 1.1, 1], opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 3, repeat: Infinity }}
-            />
-            
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white shadow-2xl shadow-primary-500/20 border border-primary-100 flex flex-col items-center justify-center relative">
-              <BrainCircuit className="w-10 h-10 text-primary-600 mb-1" />
-              <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest text-primary-900">Vhois AI</span>
+          {/* Mobile Compact Hub Connector Pill */}
+          <div className="flex lg:hidden items-center justify-center -my-1">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-primary-200 shadow-sm">
+              <VhoisBrandLogo variant="compact" tone="light" height={20} />
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-primary-700">
+                Vhois Unified Diarization Core
+              </span>
             </div>
-          </motion.div>
-
-          {/* LEVEL 4: Processing Output Line */}
-          <div className="w-[2px] h-16 sm:h-20 bg-gray-200 relative z-10 -my-1 overflow-hidden">
-            <motion.div 
-              className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-primary-500 to-fuchsia-500"
-              animate={{ top: ["-50%", "100%"] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-            />
           </div>
 
-          {/* LEVEL 5: Diarized Output */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative z-20 flex flex-col items-center bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 p-6 sm:p-8 w-full max-w-[500px]"
-          >
-            <h4 className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-6">Perfectly Separated Intelligence</h4>
-            
-            <div className="w-full flex flex-col sm:flex-row gap-4 justify-between">
-              
-              {/* Speaker A */}
-              <div className="flex-1 flex flex-col bg-gray-50 rounded-2xl p-4 border border-gray-100 relative overflow-hidden group">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center">
-                    <span className="text-indigo-700 font-bold text-sm">A</span>
-                  </div>
-                  <span className="font-bold text-gray-900 text-sm">Host / Agent</span>
+          {/* RIGHT 5 COLS: Live Real-Time Separated Intelligence Console */}
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl border border-gray-200/90 bg-white shadow-[0_22px_55px_-20px_rgba(15,23,42,0.12)] overflow-hidden">
+              {/* Top Console Chrome */}
+              <div className="px-4 sm:px-5 py-3 border-b border-gray-100 bg-gray-50/75 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Radio className="w-3.5 h-3.5 text-primary-600 animate-pulse shrink-0" />
+                  <span className="text-xs font-bold text-gray-900 truncate">
+                    {active.sessionTitle}
+                  </span>
                 </div>
-                {/* Simulated Audio separation */}
-                <div className="flex items-end gap-1 h-8 opacity-60">
-                   {[...Array(12)].map((_, j) => (
-                     <motion.div 
-                       key={j} 
-                       className="w-1.5 bg-indigo-400 rounded-full"
-                       animate={{ height: ["20%", "100%", "20%"] }}
-                       transition={{ duration: 0.5 + Math.random(), repeat: Infinity, delay: Math.random() }}
-                     />
-                   ))}
-                </div>
+                <span
+                  className={`shrink-0 text-[9.5px] font-mono font-bold uppercase px-2 py-0.5 rounded-full border ${active.badgeBg}`}
+                >
+                  {active.modeTag} · Live
+                </span>
               </div>
 
-              {/* Speaker B */}
-              <div className="flex-1 flex flex-col bg-gray-50 rounded-2xl p-4 border border-gray-100 relative overflow-hidden group">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-full bg-fuchsia-100 flex items-center justify-center">
-                    <span className="text-fuchsia-700 font-bold text-sm">B</span>
-                  </div>
-                  <span className="font-bold text-gray-900 text-sm">Client / Customer</span>
-                </div>
-                {/* Simulated Audio separation */}
-                <div className="flex items-end gap-1 h-8 opacity-60">
-                   {[...Array(12)].map((_, j) => (
-                     <motion.div 
-                       key={j} 
-                       className="w-1.5 bg-fuchsia-400 rounded-full"
-                       animate={{ height: ["20%", "100%", "20%"] }}
-                       transition={{ duration: 0.5 + Math.random(), repeat: Infinity, delay: Math.random() }}
-                     />
-                   ))}
-                </div>
-              </div>
+              {/* Dynamic Channel Output Body */}
+              <div className="p-4 sm:p-5">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={active.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.24 }}
+                    className="space-y-3"
+                  >
+                    {/* Separated Speaker Tracks with Thin 2px Studio Needles */}
+                    <div className="space-y-2.5">
+                      {active.speakers.map((sp, sIdx) => (
+                        <div
+                          key={sp.name}
+                          className="rounded-2xl border border-gray-100 bg-gray-50/80 px-3.5 py-2.5 flex items-center justify-between gap-3"
+                        >
+                          <div className="min-w-0 w-24 sm:w-36 shrink-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className={`w-2 h-2 rounded-full ${sp.dot} shrink-0`} />
+                              <span className="text-xs font-bold text-gray-900 truncate">
+                                {sp.name}
+                              </span>
+                            </div>
+                            <span className="text-[10px] font-mono text-gray-500">
+                              {sp.role} · {sp.lock}
+                            </span>
+                          </div>
 
+                          <div className="flex-1 h-7 flex items-center justify-between gap-[2px]">
+                            {sp.bars.map((h, bIdx) => (
+                              <motion.div
+                                key={bIdx}
+                                className={`w-[2px] shrink-0 rounded-full ${sp.colorBar}`}
+                                animate={{ height: [`${h * 0.4}%`, `${h}%`, `${h * 0.45}%`] }}
+                                transition={{
+                                  duration: 1.15 + sIdx * 0.15,
+                                  repeat: Infinity,
+                                  delay: (bIdx % 7) * 0.06,
+                                  ease: "easeInOut",
+                                }}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Extracted Business Highlight */}
+                    <div className="rounded-2xl border border-primary-100 bg-gradient-to-r from-primary-50/60 via-white to-sky-50/50 p-3.5">
+                      <div className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-primary-700 mb-1">
+                        <Sparkles className="w-3 h-3" />
+                        {active.highlightLabel}
+                      </div>
+                      <p className="text-xs text-gray-700 leading-relaxed font-medium">
+                        {active.highlightText}
+                      </p>
+                    </div>
+
+                    {/* Crisp Verification Chips */}
+                    <div className="flex flex-wrap gap-1.5 pt-0.5">
+                      {active.chips.map((chip) => (
+                        <span
+                          key={chip}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10.5px] font-semibold text-emerald-700"
+                        >
+                          <CheckCircle2 className="w-3 h-3 shrink-0" />
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
-          </motion.div>
-
+          </div>
         </div>
       </div>
     </section>

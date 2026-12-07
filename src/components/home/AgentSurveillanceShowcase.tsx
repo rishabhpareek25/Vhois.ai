@@ -76,7 +76,7 @@ export default function AgentSurveillanceShowcase() {
             Measurable results across your <span className="text-gradient">entire organization</span>
           </h2>
           <p className="text-gray-500 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
-            See how 100% conversation coverage—across calls, meetings, and field surveys—drives revenue, ensures compliance, and automates QA.
+            See how 100% conversation coverage across calls, meetings, and field surveys drives revenue, ensures compliance, and automates QA.
           </p>
         </motion.div>
 

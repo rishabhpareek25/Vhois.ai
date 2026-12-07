@@ -6,25 +6,25 @@ import PageHero from "../components/layout/PageHero";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { COMPANY } from "../data/company";
 
-const PILOT_TIERS = [
+const PLANS = [
   {
     icon: Headphones,
-    name: "Call intelligence pilot",
-    description: "100% call audit, agent QA, compliance signals on your real audio.",
+    name: "Call Intelligence",
+    description: "100% call audit, agent QA, and compliance signals on your real audio.",
     features: ["Hindi, Hinglish & regional speech", "Misbehavior & compliance flags", "Exportable audit reports"],
     highlight: false,
   },
   {
     icon: Building2,
-    name: "Enterprise pilot",
-    description: "Meeting intelligence and workflow integration for ops teams.",
-    features: ["Meeting transcription & search", "Action items & accountability", "API & webhook roadmap"],
+    name: "Enterprise Suite",
+    description: "Meeting intelligence and workflow automation for high-volume ops teams.",
+    features: ["Meeting transcription & search", "Action items & accountability", "API & webhook integrations"],
     highlight: true,
   },
   {
     icon: Scale,
-    name: "Regulated workflows",
-    description: "Legal, governance, and public-meeting intelligence, scoped per engagement.",
+    name: "Regulated Workflows",
+    description: "Legal, governance, and public-meeting intelligence scoped per deployment.",
     features: ["Timestamped speech records", "Evidence-backed search", "Custom retention policies"],
     highlight: false,
   },
@@ -33,38 +33,38 @@ const PILOT_TIERS = [
 export default function Pricing() {
   usePageMeta(
     "Pricing",
-    "Early-access pilots for Vhois AI conversation intelligence, contact us for scoped pricing."
+    "Enterprise plans for Vhois AI conversation intelligence. Contact us for tailored pricing."
   );
 
   return (
     <div className="min-h-screen pt-28 sm:pt-32 pb-20 bg-gray-50">
       <div className="page-bleed">
         <PageHero
-          eyebrow="Early access"
+          eyebrow="Pricing"
           title={
             <>
-              Pilots built around
+              Plans built around
               <br />
               <span className="text-primary-600">your conversations.</span>
             </>
           }
-          description={`${COMPANY.name} is in early access. We scope pilots with contact centers, enterprises, and partners, pricing depends on volume, languages, and deployment model.`}
+          description={`${COMPANY.name} scales with contact centers, enterprises, and partners with transparent custom pricing based on volume, languages, and deployment model.`}
         >
           <Link to="/contact">
             <Button variant="primary" size="md">
-              Request a pilot
+              Request a Demo
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </Link>
-          <Link to="/waitlist">
+          <Link to="/agent-intelligence">
             <Button variant="outline" size="md" className="bg-white">
-              Join waitlist
+              Explore Agent Intelligence
             </Button>
           </Link>
         </PageHero>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 mb-20 max-w-6xl mx-auto items-center">
-          {PILOT_TIERS.map((tier, i) => (
+          {PLANS.map((tier, i) => (
             <motion.div
               key={tier.name}
               initial={{ opacity: 0, y: 20 }}
@@ -99,7 +99,7 @@ export default function Pricing() {
               </ul>
               <Link to="/contact" className="w-full">
                 <Button variant={tier.highlight ? "primary" : "outline"} size="lg" className="w-full">
-                  Discuss this pilot
+                  Request a Demo
                 </Button>
               </Link>
             </motion.div>
@@ -118,11 +118,11 @@ export default function Pricing() {
               <Rocket className="w-10 h-10 text-primary-600" strokeWidth={1.5} />
             </div>
             <h2 className="font-sans font-semibold text-3xl sm:text-4xl text-gray-900 mb-6 tracking-tight">
-              Transparent, scoped engagements
+              Transparent, tailored deployments
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed text-lg">
-              We don&apos;t publish list pricing during early access. Every pilot starts with your audio,
-              languages, and success criteria, then we propose a clear scope and timeline.
+              Every plan is tailored around your audio volume, languages, and compliance needs, with
+              clear scope, transparent pricing, and rapid onboarding.
             </p>
             <div className="inline-flex items-center gap-2 bg-white px-5 py-2.5 rounded-full shadow-sm border border-gray-100">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />

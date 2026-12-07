@@ -64,7 +64,7 @@ export default function HomeHero() {
           <Link to="/contact" className="w-full sm:w-auto group">
             <button className="relative w-full sm:w-auto px-8 py-3.5 bg-primary-600 text-white text-base font-semibold rounded-xl shadow-glow-primary hover:bg-primary-700 hover:shadow-glow-primary-lg transition-all overflow-hidden flex items-center justify-center gap-2">
               <span className="absolute inset-0 w-full h-full -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:animate-wave-flow" />
-              Start your pilot
+              Request a Demo
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
           </Link>

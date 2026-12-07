@@ -31,7 +31,7 @@ export const SOLUTION = {
   label: "Our solution",
   title: "From raw audio to answers your team can use",
   description:
-    "Transcription tools give you text. Vhois AI gives you business insight — summaries, speaker labels, intent, action items, and quality scores in one place.",
+    "Transcription tools give you text. Vhois AI gives you business insight: summaries, speaker labels, intent, action items, and quality scores in one place.",
   bullets: [
     "AI transcription with speaker names",
     "Summaries, intent, and follow-up alerts",
@@ -97,7 +97,7 @@ export const COMPARISON = {
     { traditional: "One recording at a time", vhois: "Organization-wide dashboards" },
   ],
   footnote:
-    "Our edge: speaker-aware intelligence — customer intent, promises, and compliance tied to the right person.",
+    "Our edge: speaker-aware intelligence with customer intent, promises, and compliance tied to the right person.",
 };
 
 export const IMPACT = {
@@ -117,7 +117,7 @@ export const IMPACT = {
 export const VISION = {
   label: "Our vision",
   title: "Every business conversation should be understood, searchable, and useful",
-  text: "Whether it is a customer, employee, partner, or citizen on the line — we are building the layer that helps organizations understand and act on spoken knowledge. We start with sales call intelligence and expand to support, meetings, and enterprise workflows.",
+  text: "Whether it is a customer, employee, partner, or citizen on the line, we are building the layer that helps organizations understand and act on spoken knowledge. We start with sales call intelligence and expand to support, meetings, and enterprise workflows.",
 };
 
 export const USE_CASES = {
@@ -143,7 +143,7 @@ export const USE_CASES = {
       problem: "Decisions and action items disappear after the meeting.",
       solution: "Searchable meeting notes, speakers, and accountability trails.",
       href: "/contact",
-      cta: "Discuss a pilot",
+      cta: "Request a Demo",
     },
   ],
 };

@@ -4,11 +4,11 @@ import { ArrowUpRight, Headphones, Layers, Radio } from "lucide-react";
 
 const PATHS = [
   {
-    to: "/waitlist",
+    to: "/contact",
     icon: Radio,
-    eyebrow: "Early access",
-    title: "Join the waitlist",
-    description: "Get API access and product updates as we ship.",
+    eyebrow: "Get started",
+    title: "Request a Demo",
+    description: "Book a tailored walkthrough and API integration session.",
     accent: "from-white/[0.08] via-transparent to-transparent",
     ring: "group-hover:ring-white/25",
     iconWrap: "bg-white/[0.06] text-platinum",
@@ -62,7 +62,7 @@ export default function HeroActionDock() {
               >
                 {"featured" in path && path.featured && (
                   <span className="absolute top-3 right-3 sm:top-4 sm:right-4 text-[8px] sm:text-[9px] font-mono uppercase tracking-widest text-red-300/80">
-                    Pilot open
+                    Live now
                   </span>
                 )}
 

@@ -31,7 +31,7 @@ export default function Blog() {
               <span className="text-void-600">conversation intelligence frontier.</span>
             </>
           }
-          description="We're heads-down building. Long-form product notes, engineering write-ups, and pilot learnings will land here as we ship."
+          description="Long-form product notes, engineering write-ups, and production learnings from our team."
         />
 
         <motion.div
@@ -54,9 +54,9 @@ export default function Blog() {
             ))}
           </ul>
           <div className="flex flex-wrap gap-3">
-            <Link to="/waitlist">
+            <Link to="/contact">
               <Button variant="primary" size="md">
-                Join waitlist
+                Request a Demo
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
