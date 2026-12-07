@@ -1,6 +1,17 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Calendar, CheckCircle2, Clock, Sparkles, User } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  Check,
+  CheckCircle2,
+  Clock,
+  Link2,
+  ListOrdered,
+  Sparkles,
+  User,
+} from "lucide-react";
 import { getBlogPostBySlug, ALL_BLOG_POSTS } from "../lib/blogPosts";
 import { usePageMeta } from "../hooks/usePageMeta";
 import JsonLd from "../components/seo/JsonLd";
@@ -193,6 +204,7 @@ function MarkdownArticleBody({ markdown }: { markdown: string }) {
 
 export default function BlogPost({ slug }: { slug: string }) {
   const post = getBlogPostBySlug(slug);
+  const [copied, setCopied] = useState(false);
 
   usePageMeta(
     post ? post.title : "Article Not Found",
@@ -200,6 +212,7 @@ export default function BlogPost({ slug }: { slug: string }) {
     {
       canonicalPath: post ? `/blog/${post.slug}` : "/blog",
       ogType: "article",
+      image: post ? `${SITE_URL}${post.coverImage}` : OG_IMAGE_URL,
     }
   );
 
@@ -208,13 +221,26 @@ export default function BlogPost({ slug }: { slug: string }) {
   }
 
   const related = ALL_BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const headings = post.body
+    .split("\n")
+    .filter((l) => l.startsWith("## "))
+    .map((l) => l.slice(3).trim());
+
+  const handleCopyLink = () => {
+    const url = canonicalFor(`/blog/${post.slug}`);
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      void navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    }
+  };
 
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
     description: post.description,
-    image: OG_IMAGE_URL,
+    image: `${SITE_URL}${post.coverImage}`,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     author: {
@@ -255,23 +281,34 @@ export default function BlogPost({ slug }: { slug: string }) {
         </Link>
 
         {/* Article Header */}
-        <header className="space-y-4 mb-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3 py-1 rounded-full bg-primary-50 border border-primary-200 text-xs font-bold text-primary-700">
-              {post.category}
-            </span>
-            <span className="inline-flex items-center gap-1 text-xs text-gray-500 font-mono">
-              <Calendar className="w-3.5 h-3.5" />
-              {post.publishedAt}
-            </span>
-            <span className="inline-flex items-center gap-1 text-xs text-gray-500 font-mono">
-              <Clock className="w-3.5 h-3.5" />
-              {post.readTime}
-            </span>
-            <span className="inline-flex items-center gap-1 text-xs text-gray-500">
-              <User className="w-3.5 h-3.5" />
-              {post.author}
-            </span>
+        <header className="space-y-4 mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="px-3 py-1 rounded-full bg-primary-50 border border-primary-200 text-xs font-bold text-primary-700">
+                {post.category}
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs text-gray-500 font-mono">
+                <Calendar className="w-3.5 h-3.5" />
+                {post.publishedAt}
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs text-gray-500 font-mono">
+                <Clock className="w-3.5 h-3.5" />
+                {post.readTime}
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs text-gray-500">
+                <User className="w-3.5 h-3.5" />
+                {post.author}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-50 border border-gray-200 text-xs font-semibold text-gray-600 hover:border-primary-300 hover:text-primary-700 transition-colors"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Link2 className="w-3.5 h-3.5" />}
+              {copied ? "Link copied" : "Share"}
+            </button>
           </div>
 
           <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] text-gray-900 tracking-tight leading-[1.12]">
@@ -279,9 +316,19 @@ export default function BlogPost({ slug }: { slug: string }) {
           </h1>
         </header>
 
+        {/* Cover Thumbnail */}
+        <div className="mb-8 rounded-3xl overflow-hidden border border-gray-200/90 shadow-soft aspect-[16/9] bg-slate-50">
+          <img
+            src={post.coverImage}
+            alt={post.title}
+            className="w-full h-full object-cover"
+            loading="eager"
+          />
+        </div>
+
         {/* Answer-First AEO Summary Box */}
         {post.directAnswer && (
-          <div className="rounded-2xl border border-primary-200 bg-gradient-to-br from-primary-50/80 via-white to-sky-50/60 p-5 sm:p-6 mb-8 shadow-sm">
+          <div className="rounded-2xl border border-primary-200 bg-gradient-to-br from-primary-50/80 via-white to-sky-50/60 p-5 sm:p-6 mb-7 shadow-sm">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-widest text-primary-700 mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               Quick Summary
@@ -289,6 +336,26 @@ export default function BlogPost({ slug }: { slug: string }) {
             <p className="text-sm sm:text-base text-gray-800 leading-relaxed font-medium">
               {post.directAnswer}
             </p>
+          </div>
+        )}
+
+        {/* Table of Contents */}
+        {headings.length > 0 && (
+          <div className="rounded-2xl border border-gray-200/80 bg-gray-50/60 p-5 mb-8">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-widest text-gray-500 mb-2.5">
+              <ListOrdered className="w-3.5 h-3.5 text-primary-600" />
+              In this article
+            </div>
+            <ul className="space-y-1.5">
+              {headings.map((h, idx) => (
+                <li key={h} className="text-sm text-gray-700 font-medium flex items-center gap-2">
+                  <span className="text-[11px] font-mono text-primary-600 font-bold">
+                    0{idx + 1}.
+                  </span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 
@@ -349,14 +416,24 @@ export default function BlogPost({ slug }: { slug: string }) {
                   <Link
                     key={r.slug}
                     to={`/blog/${r.slug}`}
-                    className="rounded-2xl border border-gray-200 p-5 hover:border-primary-300 transition-colors"
+                    className="group rounded-2xl border border-gray-200 overflow-hidden hover:border-primary-300 transition-colors bg-white"
                   >
-                    <span className="text-[10.5px] font-bold text-primary-700 uppercase tracking-wider">
-                      {r.category}
-                    </span>
-                    <h3 className="font-bold text-base text-gray-900 mt-1 line-clamp-2">
-                      {r.title}
-                    </h3>
+                    <div className="aspect-[16/9] bg-slate-50 overflow-hidden border-b border-gray-100">
+                      <img
+                        src={r.coverImage}
+                        alt={r.title}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="p-4">
+                      <span className="text-[10.5px] font-bold text-primary-700 uppercase tracking-wider">
+                        {r.category}
+                      </span>
+                      <h3 className="font-bold text-sm sm:text-base text-gray-900 mt-1 line-clamp-2 group-hover:text-primary-600 transition-colors">
+                        {r.title}
+                      </h3>
+                    </div>
                   </Link>
                 ))}
               </div>

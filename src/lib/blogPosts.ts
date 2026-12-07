@@ -9,6 +9,7 @@ export interface BlogPost {
   description: string;
   targetKeyword?: string;
   category: string;
+  coverImage: string;
   directAnswer: string;
   author: string;
   publishedAt: string;
@@ -34,6 +35,7 @@ function parseFrontmatter(raw: string, fallbackSlug: string): BlogPost {
       title: fallbackSlug,
       description: "",
       category: "Insights",
+      coverImage: "/og-image.png",
       directAnswer: "",
       author: "Vhois AI Editorial Team",
       publishedAt: "2026-12-01",
@@ -99,6 +101,7 @@ function parseFrontmatter(raw: string, fallbackSlug: string): BlogPost {
     description: meta.description || meta.directAnswer || "",
     targetKeyword: meta.targetKeyword,
     category: meta.category || "Insights",
+    coverImage: meta.coverImage || "/og-image.png",
     directAnswer: meta.directAnswer || "",
     author: meta.author || "Vhois AI Editorial Team",
     publishedAt: meta.publishedAt || "2026-12-01",

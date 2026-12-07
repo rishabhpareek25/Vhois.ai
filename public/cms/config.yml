@@ -24,6 +24,7 @@ collections:
       - { label: "Meta Description (SEO)", name: "description", widget: "text" }
       - { label: "Primary Target Keyword", name: "targetKeyword", widget: "string", required: false }
       - { label: "Category", name: "category", widget: "select", options: ["Speaker Diarization", "Contact Center QA", "Enterprise AI", "BFSI & Compliance", "Engineering"], default: "Contact Center QA" }
+      - { label: "Cover Thumbnail (1200x630)", name: "coverImage", widget: "image", required: false }
       - { label: "Direct Answer (40-60w AEO Box)", name: "directAnswer", widget: "text", hint: "Concise 40-60 word factual summary quoted by Google AI Overviews, ChatGPT & Perplexity." }
       - { label: "Author", name: "author", widget: "string", default: "Vhois AI Editorial Team" }
       - { label: "Published Date", name: "publishedAt", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
@@ -36,3 +37,4 @@ collections:
           - { label: "Question", name: "question", widget: "string" }
           - { label: "Answer", name: "answer", widget: "text" }
       - { label: "Article Body (Markdown)", name: "body", widget: "markdown" }
+
