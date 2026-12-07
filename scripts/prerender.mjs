@@ -7,7 +7,7 @@ const rootDir = path.resolve(__dirname, "..");
 const distDir = path.join(rootDir, "dist");
 const ssrDir = path.join(rootDir, "dist-ssr");
 const SITE_URL = "https://www.vhoisai.in";
-const OG_IMAGE = `${SITE_URL}/og-image.png`;
+const OG_IMAGE = `${SITE_URL}/og-card.png`;
 
 const STATIC_ROUTES = [
   {

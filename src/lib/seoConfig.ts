@@ -1,7 +1,7 @@
 import { COMPANY, SOCIAL_LINKS } from "../data/company";
 
 export const SITE_URL = "https://www.vhoisai.in";
-export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
+export const OG_IMAGE_URL = `${SITE_URL}/og-card.png`;
 
 export interface FaqItem {
   question: string;
