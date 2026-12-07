@@ -273,10 +273,11 @@ function MarkdownArticleBody({
                   {headers.map((h, hIdx) => (
                     <th
                       key={hIdx}
-                      className={`px-4 py-3.5 font-bold text-xs uppercase tracking-wider ${hIdx === 1
+                      className={`px-4 py-3.5 font-bold text-xs uppercase tracking-wider ${
+                        hIdx === 1
                           ? "text-primary-700 bg-primary-50/50"
                           : "text-gray-700"
-                        }`}
+                      }`}
                     >
                       {renderInline(h)}
                     </th>
@@ -289,12 +290,13 @@ function MarkdownArticleBody({
                     {row.map((cell, cIdx) => (
                       <td
                         key={cIdx}
-                        className={`px-4 py-3.5 leading-relaxed align-top ${cIdx === 0
+                        className={`px-4 py-3.5 leading-relaxed align-top ${
+                          cIdx === 0
                             ? "font-medium text-gray-900"
                             : cIdx === 1
                               ? "text-gray-800 bg-primary-50/20"
                               : "text-gray-600"
-                          }`}
+                        }`}
                       >
                         {renderInline(cell)}
                       </td>
@@ -869,10 +871,11 @@ export default function BlogPost({ slug }: { slug: string }) {
                     return (
                       <div
                         key={faq.question}
-                        className={`rounded-2xl border transition-all ${isOpen
+                        className={`rounded-2xl border transition-all ${
+                          isOpen
                             ? "border-primary-200 bg-primary-50/20 shadow-xs"
                             : "border-gray-200/90 bg-white hover:border-gray-300"
-                          }`}
+                        }`}
                       >
                         <button
                           type="button"
@@ -884,13 +887,15 @@ export default function BlogPost({ slug }: { slug: string }) {
                             {faq.question}
                           </h3>
                           <ChevronDown
-                            className={`w-5 h-5 text-primary-600 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""
-                              }`}
+                            className={`w-5 h-5 text-primary-600 shrink-0 transition-transform duration-200 ${
+                              isOpen ? "rotate-180" : ""
+                            }`}
                           />
                         </button>
                         <div
-                          className={`px-5 pb-5 text-sm sm:text-[15.5px] text-gray-700 leading-relaxed ${isOpen ? "block" : "hidden"
-                            }`}
+                          className={`px-5 pb-5 text-sm sm:text-[15.5px] text-gray-700 leading-relaxed ${
+                            isOpen ? "block" : "hidden"
+                          }`}
                         >
                           {faq.answer}
                         </div>
@@ -919,10 +924,11 @@ export default function BlogPost({ slug }: { slug: string }) {
                 <button
                   type="button"
                   onClick={() => handleFeedback("helpful")}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${feedback === "helpful"
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${
+                    feedback === "helpful"
                       ? "bg-primary-600 text-white border-primary-600 shadow-sm"
                       : "bg-white text-gray-700 border-gray-200 hover:border-primary-300 hover:text-primary-700"
-                    }`}
+                  }`}
                 >
                   <ThumbsUp className="w-3.5 h-3.5" />
                   Helpful
@@ -930,10 +936,11 @@ export default function BlogPost({ slug }: { slug: string }) {
                 <button
                   type="button"
                   onClick={() => handleFeedback("insightful")}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${feedback === "insightful"
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${
+                    feedback === "insightful"
                       ? "bg-primary-600 text-white border-primary-600 shadow-sm"
                       : "bg-white text-gray-700 border-gray-200 hover:border-primary-300 hover:text-primary-700"
-                    }`}
+                  }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   Insightful
@@ -1005,14 +1012,16 @@ export default function BlogPost({ slug }: { slug: string }) {
                         key={h.id}
                         type="button"
                         onClick={() => handleJumpTo(h.id)}
-                        className={`w-full text-left px-3 py-2 rounded-xl text-xs leading-snug transition-all flex items-start gap-2 ${isActive
+                        className={`w-full text-left px-3 py-2 rounded-xl text-xs leading-snug transition-all flex items-start gap-2 ${
+                          isActive
                             ? "bg-primary-50 text-primary-700 font-semibold border-l-2 border-primary-600"
                             : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                          }`}
+                        }`}
                       >
                         <span
-                          className={`font-mono text-[10px] mt-0.5 shrink-0 ${isActive ? "text-primary-600 font-bold" : "text-gray-400"
-                            }`}
+                          className={`font-mono text-[10px] mt-0.5 shrink-0 ${
+                            isActive ? "text-primary-600 font-bold" : "text-gray-400"
+                          }`}
                         >
                           0{idx + 1}
                         </span>
@@ -1036,10 +1045,11 @@ export default function BlogPost({ slug }: { slug: string }) {
                     key={size}
                     type="button"
                     onClick={() => setFontScale(size)}
-                    className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${fontScale === size
+                    className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                      fontScale === size
                         ? "bg-white text-primary-700 shadow-2xs"
                         : "text-gray-500 hover:text-gray-900"
-                      }`}
+                    }`}
                   >
                     {size === "sm" ? "A-" : size === "md" ? "A" : "A+"}
                   </button>
