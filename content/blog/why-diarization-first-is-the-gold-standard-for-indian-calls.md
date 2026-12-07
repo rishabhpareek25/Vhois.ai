@@ -1,19 +1,19 @@
 ---
-title: "Why Diarization-First Is the Gold Standard for Overlapping Indian Calls"
-slug: "why-diarization-first-is-the-gold-standard-for-indian-calls"
-description: "Learn why separating speaker voiceprints before transcription eliminates cross-speaker bleed on noisy, overlapping Hinglish and Indian enterprise calls."
-targetKeyword: "diarization-first speaker separation"
-category: "Speaker Diarization"
-coverImage: "/blog-media/diarization-first.png"
-directAnswer: "Diarization-first separates overlapping human voices into parallel acoustic swimlanes before generating text. Unlike standard transcription tools that flatten an entire call into one blob and guess speakers afterward, diarization-first prevents cross-speaker bleed, preserves interruptions, and keeps every promise and compliance disclosure tied to the exact speaker."
-author: "Vhois AI Editorial Team"
-publishedAt: "2026-12-01"
-readTime: "5 min read"
+title: Why Diarization-First Is the Gold Standard for Overlapping Indian Calls
+slug: why-diarization-first-is-the-gold-standard-for-indian-calls
+description: Learn why separating speaker voiceprints before transcription eliminates cross-speaker bleed on noisy, overlapping Hinglish and Indian enterprise calls.
+targetKeyword: diarization-first speaker separation
+category: Speaker Diarization
+coverImage: /blog-media/diarization-first.png
+directAnswer: Diarization-first separates overlapping human voices into parallel acoustic swimlanes before generating text. Unlike standard transcription tools that flatten an entire call into one blob and guess speakers afterward, diarization-first prevents cross-speaker bleed, preserves interruptions, and keeps every promise and compliance disclosure tied to the exact speaker.
+author: VhoisAI Editorial Team
+publishedAt: 2026-12-01
+readTime: 5 min read
 faqs:
-  - question: "What is the difference between diarization-first and text-first speaker labeling?"
-    answer: "Text-first tools transcribe the entire mixed call into a single paragraph and try to guess speaker boundaries from text afterward, which fails whenever speakers overlap. Diarization-first isolates each speaker's acoustic voiceprint and splits audio into parallel lanes before transcription begins."
-  - question: "Does Vhois AI require prior voice enrollment for speaker diarization?"
-    answer: "No. Vhois AI maps each speaker's acoustic signature on the fly with zero pre-enrollment or prior training recordings required."
+  - question: What is the difference between diarization-first and text-first speaker labeling?
+    answer: Text-first tools transcribe the entire mixed call into a single paragraph and try to guess speaker boundaries from text afterward, which fails whenever speakers overlap. Diarization-first isolates each speaker's acoustic voiceprint and splits audio into parallel lanes before transcription begins.
+  - question: Does Vhois AI require prior voice enrollment for speaker diarization?
+    answer: No. Vhois AI maps each speaker's acoustic signature on the fly with zero pre-enrollment or prior training recordings required.
 ---
 
 ## What happens when two people talk at once on a customer call?
