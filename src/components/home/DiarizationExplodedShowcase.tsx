@@ -10,7 +10,6 @@ import {
 } from "framer-motion";
 import {
   ArrowRight,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Layers,
@@ -157,38 +156,28 @@ export default function DiarizationExplodedShowcase() {
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gray-200/90 to-transparent" />
 
       {/* =========================================================
-          MINIMAL CRISP HEADER (Light Mode Only)
+          MOBILE SECTION HEADER (Desktop heading lives inside sticky window)
          ========================================================= */}
-      <div className="relative pt-10 sm:pt-14 pb-3 sm:pb-4">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[200px] bg-[radial-gradient(ellipse_at_top,rgba(79,70,229,0.06),transparent_72%)] pointer-events-none" />
+      <div className="lg:hidden relative pt-10 pb-3">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[180px] bg-[radial-gradient(ellipse_at_top,rgba(79,70,229,0.06),transparent_72%)] pointer-events-none" />
         <div className="page-bleed relative z-10 text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-primary-200/80 shadow-sm text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700 mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-primary-200/80 shadow-sm text-[10.5px] font-bold uppercase tracking-[0.18em] text-primary-700 mb-2.5">
             <Layers className="w-3.5 h-3.5 text-primary-600" />
             <span>Speaker Diarization · End to End</span>
           </div>
 
-          <h2 className="font-display font-bold text-3xl sm:text-5xl text-gray-900 tracking-tight leading-[1.08]">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-gray-900 tracking-tight leading-[1.08]">
             One messy call.{" "}
             <span className="text-gradient">Five crystal-clear layers.</span>
           </h2>
-
-          <div className="hidden lg:inline-flex items-center gap-1.5 mt-3.5 text-xs font-mono uppercase tracking-widest text-gray-400">
-            <span>Scroll to explode each stage</span>
-            <motion.span
-              animate={{ y: [0, 3.5, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <ChevronDown className="w-4 h-4 text-primary-500" />
-            </motion.span>
-          </div>
         </div>
       </div>
 
       {/* =========================================================
-          DESKTOP EXPERIENCE: Silky Sticky Light-Mode Exploded Stage
+          DESKTOP EXPERIENCE: Unified 1-Window Sticky Exploded Stage
          ========================================================= */}
       <div ref={scrollRef} className="hidden lg:block relative h-[360vh]">
-        <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col pt-[96px] xl:pt-[104px] pb-6 bg-gradient-to-b from-white via-[#f7f9ff] to-white">
+        <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col pt-[84px] xl:pt-[92px] pb-4 xl:pb-5 bg-gradient-to-b from-white via-[#f7f9ff] to-white">
           {/* Subtle Architectural Dot Grid & Soft Ambient Light */}
           <div
             className="absolute inset-0 pointer-events-none opacity-60"
@@ -200,10 +189,21 @@ export default function DiarizationExplodedShowcase() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[520px] rounded-full bg-[radial-gradient(ellipse,rgba(99,102,241,0.08),rgba(14,165,233,0.04),transparent_70%)] pointer-events-none" />
 
           <div className="page-bleed relative z-10 flex-1 min-h-0 flex flex-col">
-            <div className="max-w-5xl w-full mx-auto flex-1 min-h-0 flex flex-col justify-between gap-4">
-              {/* TOP BLOCK: Stepper + 1-Line Headline */}
+            <div className="max-w-5xl w-full mx-auto flex-1 min-h-0 flex flex-col justify-between gap-2.5 xl:gap-3">
+              {/* TOP BLOCK: Section Heading + Stepper + 1-Line Stage Headline */}
               <div className="shrink-0">
-                <div className="flex flex-col items-center mb-3">
+                <div className="text-center mb-2.5">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-primary-200/80 shadow-sm text-[10px] font-bold uppercase tracking-[0.18em] text-primary-700 mb-1.5">
+                    <Layers className="w-3 h-3 text-primary-600" />
+                    <span>Speaker Diarization · End to End</span>
+                  </div>
+                  <h2 className="font-display font-bold text-2xl xl:text-[2.15rem] text-gray-900 tracking-tight leading-tight">
+                    One messy call.{" "}
+                    <span className="text-gradient">Five crystal-clear layers.</span>
+                  </h2>
+                </div>
+
+                <div className="flex flex-col items-center mb-2">
                   <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-soft">
                     {STAGES.map((stage, idx) => {
                       const isActive = activeIndex === idx;
@@ -233,7 +233,7 @@ export default function DiarizationExplodedShowcase() {
                   </div>
 
                   {/* Ultra-thin scroll progress rail */}
-                  <div className="w-64 h-1 rounded-full bg-gray-200/70 overflow-hidden mt-2.5">
+                  <div className="w-64 h-1 rounded-full bg-gray-200/70 overflow-hidden mt-2">
                     <motion.div
                       style={{ width: progressWidth }}
                       className="h-full rounded-full bg-gradient-to-r from-sky-500 via-primary-600 to-emerald-500"
@@ -242,20 +242,20 @@ export default function DiarizationExplodedShowcase() {
                 </div>
 
                 {/* Minimal 1-Line Dynamic Stage Headline + KPI Badge */}
-                <div className="text-center min-h-[36px] flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                <div className="text-center min-h-[30px] flex flex-col sm:flex-row items-center justify-center gap-2">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentStage.id}
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
+                      exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.22 }}
-                      className="flex items-center justify-center gap-3 flex-wrap"
+                      className="flex items-center justify-center gap-2.5 flex-wrap"
                     >
-                      <h3 className="font-display font-bold text-xl xl:text-2xl text-gray-900 tracking-tight">
+                      <h3 className="font-display font-bold text-base xl:text-lg text-gray-800 tracking-tight">
                         {currentStage.headline}
                       </h3>
-                      <span className="px-3 py-0.5 rounded-full bg-primary-50 border border-primary-200 text-xs font-mono font-bold text-primary-700">
+                      <span className="px-2.5 py-0.5 rounded-full bg-primary-50 border border-primary-200 text-[11px] font-mono font-bold text-primary-700">
                         {currentStage.badge}
                       </span>
                     </motion.div>
@@ -268,11 +268,11 @@ export default function DiarizationExplodedShowcase() {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentStage.id}
-                    initial={{ opacity: 0, y: 16, scale: 0.985 }}
+                    initial={{ opacity: 0, y: 14, scale: 0.985 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -12, scale: 0.985 }}
                     transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-full h-full max-h-[460px] flex items-center"
+                    className="w-full h-full max-h-[420px] flex items-center"
                   >
                     <ExplodedStageView activeIndex={activeIndex} />
                   </motion.div>
@@ -280,7 +280,7 @@ export default function DiarizationExplodedShowcase() {
               </div>
 
               {/* BOTTOM BLOCK: Anchored Step Controls + Conversion Banner */}
-              <div className="shrink-0 space-y-3">
+              <div className="shrink-0 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <button
                     type="button"
