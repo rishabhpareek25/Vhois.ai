@@ -6,6 +6,8 @@ import Footer from "./components/Footer";
 import AnimatedBackground from "./components/AnimatedBackground";
 import PageRouter from "./router/PageRouter";
 import { usePathname } from "./hooks/usePathname";
+import JsonLd from "./components/seo/JsonLd";
+import { buildOrganizationJsonLd } from "./lib/seoConfig";
 
 function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
@@ -72,6 +74,7 @@ function AppContent() {
 
   return (
     <>
+      <JsonLd data={buildOrganizationJsonLd()} />
       {!immersive && <Navigation />}
       <main key={pathname}>
         <PageRouter />
@@ -82,15 +85,21 @@ function AppContent() {
   );
 }
 
+export function AppShell() {
+  return (
+    <div className="relative min-h-screen bg-white text-gray-900 overflow-x-clip">
+      <AnimatedBackground />
+      <div className="relative z-10 flex flex-col min-h-screen">
+        <AppContent />
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="relative min-h-screen bg-white text-gray-900 overflow-x-clip">
-        <AnimatedBackground />
-        <div className="relative z-10 flex flex-col min-h-screen">
-          <AppContent />
-        </div>
-      </div>
+      <AppShell />
     </BrowserRouter>
   );
 }

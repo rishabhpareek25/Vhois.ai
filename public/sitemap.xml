@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vhoisai.in/</loc><priority>1.0</priority></url>
-  <url><loc>https://vhoisai.in/about</loc><priority>0.9</priority></url>
-  <url><loc>https://vhoisai.in/team</loc><priority>0.9</priority></url>
-  <url><loc>https://vhoisai.in/contact</loc><priority>0.9</priority></url>
-  <url><loc>https://vhoisai.in/platform</loc><priority>0.8</priority></url>
-  <url><loc>https://vhoisai.in/use-cases</loc><priority>0.8</priority></url>
-  <url><loc>https://vhoisai.in/agent-intelligence</loc><priority>0.8</priority></url>
-  <url><loc>https://vhoisai.in/pricing</loc><priority>0.7</priority></url>
-  <url><loc>https://vhoisai.in/privacy</loc><priority>0.6</priority></url>
-  <url><loc>https://vhoisai.in/terms</loc><priority>0.6</priority></url>
+  <url><loc>https://www.vhoisai.in/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.vhoisai.in/about</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.vhoisai.in/pricing</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.vhoisai.in/contact</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.vhoisai.in/agent-intelligence</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.vhoisai.in/platform</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.vhoisai.in/use-cases</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.vhoisai.in/technology</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.vhoisai.in/developers</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.vhoisai.in/blog</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.vhoisai.in/privacy</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.vhoisai.in/terms</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.vhoisai.in/blog/bfsi-call-compliance-and-hinglish-speech-intelligence-india</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.vhoisai.in/blog/capturing-offline-conversations-boardrooms-bank-branches</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.vhoisai.in/blog/from-2-percent-to-100-percent-ai-call-qa-indian-contact-centers</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.vhoisai.in/blog/why-diarization-first-is-the-gold-standard-for-indian-calls</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

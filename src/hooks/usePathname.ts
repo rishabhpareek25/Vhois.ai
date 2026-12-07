@@ -11,14 +11,16 @@ export function normalizePathname(path: string) {
 
 /**
  * Keeps pathname in sync with the browser URL even when router context
- * fails to trigger a re-render (popstate + pushState/replaceState).
+ * fails to trigger a re-render (popstate + pushState/replaceState), while staying SSR-safe.
  */
 export function usePathname() {
   const location = useLocation();
-  const readPath = useCallback(
-    () => normalizePathname(window.location.pathname),
-    []
-  );
+  const readPath = useCallback(() => {
+    if (typeof window === "undefined") {
+      return normalizePathname(location.pathname);
+    }
+    return normalizePathname(window.location.pathname);
+  }, [location.pathname]);
   const [pathname, setPathname] = useState(readPath);
 
   useEffect(() => {
@@ -26,6 +28,7 @@ export function usePathname() {
   }, [location.pathname, readPath]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
     const sync = () => setPathname(readPath());
 
     window.addEventListener("popstate", sync);

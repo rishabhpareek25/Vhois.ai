@@ -6,6 +6,8 @@ import HomeVerticals from "../components/home/HomeVerticals";
 import HomeClosingCta from "../components/home/HomeClosingCta";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { COMPANY } from "../data/company";
+import JsonLd from "../components/seo/JsonLd";
+import { buildFaqJsonLd, HOME_FAQS } from "../lib/seoConfig";
 
 import OmnichannelCapture from "../components/home/OmnichannelCapture";
 // Temporarily commented out in favor of scroll-driven exploded diarization showcase
@@ -20,6 +22,7 @@ export default function Home() {
 
   return (
     <div className="relative bg-white selection:bg-primary-500/30 selection:text-primary-900">
+      <JsonLd data={buildFaqJsonLd(HOME_FAQS)} />
       {/* 1. Who we are + the pain, instant clarity */}
       <HomeHero />
 

@@ -1,28 +1,45 @@
+import { lazy, Suspense } from "react";
 import { usePathname } from "../hooks/usePathname";
 import Home from "../pages/Home";
+import About from "../pages/About";
+import Pricing from "../pages/Pricing";
+import Contact from "../pages/Contact";
+import Blog from "../pages/Blog";
+import BlogPost from "../pages/BlogPost";
 import Platform from "../pages/Platform";
 import UseCases from "../pages/UseCases";
 import Technology from "../pages/Technology";
-import Pricing from "../pages/Pricing";
 import Developers from "../pages/Developers";
-import Blog from "../pages/Blog";
-import Contact from "../pages/Contact";
-import Waitlist from "../pages/Waitlist";
-import WaitlistAdmin from "../pages/WaitlistAdmin";
-import ContactAdmin from "../pages/ContactAdmin";
-import ComingSoon from "../pages/ComingSoon";
-import ForbiddenProductVault from "../pages/ForbiddenProductVault";
-import CallCenterQAValidation from "../pages/CallCenterQAValidation";
-import CCValidationAdmin from "../pages/CCValidationAdmin";
 import AgentIntelligence from "../pages/AgentIntelligence";
-import About from "../pages/About";
-import Team from "../pages/Team";
 import Privacy from "../pages/Privacy";
 import Terms from "../pages/Terms";
 import NotFound from "../pages/NotFound";
 
+// Code-split secondary, interactive, and admin routes to keep the main bundle lean
+const Waitlist = lazy(() => import("../pages/Waitlist"));
+const WaitlistAdmin = lazy(() => import("../pages/WaitlistAdmin"));
+const ContactAdmin = lazy(() => import("../pages/ContactAdmin"));
+const ComingSoon = lazy(() => import("../pages/ComingSoon"));
+const ForbiddenProductVault = lazy(() => import("../pages/ForbiddenProductVault"));
+const CallCenterQAValidation = lazy(() => import("../pages/CallCenterQAValidation"));
+const CCValidationAdmin = lazy(() => import("../pages/CCValidationAdmin"));
+const Team = lazy(() => import("../pages/Team"));
+
+function LazyFallback() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center bg-white">
+      <div className="w-6 h-6 rounded-full border-2 border-primary-600 border-t-transparent animate-spin" />
+    </div>
+  );
+}
+
 export default function PageRouter() {
   const pathname = usePathname();
+
+  if (pathname.startsWith("/blog/") && pathname.length > "/blog/".length) {
+    const slug = pathname.slice("/blog/".length);
+    return <BlogPost slug={slug} />;
+  }
 
   switch (pathname) {
     case "/":
@@ -43,28 +60,60 @@ export default function PageRouter() {
       return <Contact />;
     case "/about":
       return <About />;
-    case "/team":
-      return <Team />;
+    case "/agent-intelligence":
+      return <AgentIntelligence />;
     case "/privacy":
       return <Privacy />;
     case "/terms":
       return <Terms />;
+    case "/team":
+      return (
+        <Suspense fallback={<LazyFallback />}>
+          <Team />
+        </Suspense>
+      );
     case "/waitlist":
-      return <Waitlist />;
+      return (
+        <Suspense fallback={<LazyFallback />}>
+          <Waitlist />
+        </Suspense>
+      );
     case "/coming-soon":
-      return <ComingSoon />;
+      return (
+        <Suspense fallback={<LazyFallback />}>
+          <ComingSoon />
+        </Suspense>
+      );
     case "/the-forbidden-archive":
-      return <ForbiddenProductVault />;
+      return (
+        <Suspense fallback={<LazyFallback />}>
+          <ForbiddenProductVault />
+        </Suspense>
+      );
     case "/admin/waitlist":
-      return <WaitlistAdmin />;
+      return (
+        <Suspense fallback={<LazyFallback />}>
+          <WaitlistAdmin />
+        </Suspense>
+      );
     case "/admin/contact":
-      return <ContactAdmin />;
+      return (
+        <Suspense fallback={<LazyFallback />}>
+          <ContactAdmin />
+        </Suspense>
+      );
     case "/call-center-qa":
-      return <CallCenterQAValidation />;
-    case "/agent-intelligence":
-      return <AgentIntelligence />;
+      return (
+        <Suspense fallback={<LazyFallback />}>
+          <CallCenterQAValidation />
+        </Suspense>
+      );
     case "/admin/cc-validation":
-      return <CCValidationAdmin />;
+      return (
+        <Suspense fallback={<LazyFallback />}>
+          <CCValidationAdmin />
+        </Suspense>
+      );
     default:
       return <NotFound />;
   }

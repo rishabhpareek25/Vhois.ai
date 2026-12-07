@@ -1,17 +1,56 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { canonicalFor, OG_IMAGE_URL } from "../lib/seoConfig";
 
-export function usePageMeta(title: string, description: string) {
+export interface PageMetaOptions {
+  canonicalPath?: string;
+  ogType?: "website" | "article";
+  image?: string;
+  noindex?: boolean;
+}
+
+function setMetaTag(attr: "name" | "property", key: string, content: string) {
+  let el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute("content", content);
+}
+
+export function usePageMeta(title: string, description: string, options?: PageMetaOptions) {
+  const { pathname } = useLocation();
+  const canonicalUrl = canonicalFor(options?.canonicalPath ?? pathname);
+  const ogType = options?.ogType ?? "website";
+  const image = options?.image ?? OG_IMAGE_URL;
+  const fullTitle = title === "Home" ? "Vhois AI | Conversation Intelligence for Calls & Meetings" : `${title} | Vhois AI`;
+
   useEffect(() => {
-    const prevTitle = document.title;
-    const meta = document.querySelector('meta[name="description"]');
-    const prevDesc = meta?.getAttribute("content") ?? "";
+    document.title = fullTitle;
+    setMetaTag("name", "description", description);
+    setMetaTag("property", "og:type", ogType);
+    setMetaTag("property", "og:url", canonicalUrl);
+    setMetaTag("property", "og:title", fullTitle);
+    setMetaTag("property", "og:description", description);
+    setMetaTag("property", "og:image", image);
+    setMetaTag("name", "twitter:title", fullTitle);
+    setMetaTag("name", "twitter:description", description);
+    setMetaTag("name", "twitter:image", image);
 
-    document.title = `${title} | Vhois AI`;
-    if (meta) meta.setAttribute("content", description);
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", canonicalUrl);
 
-    return () => {
-      document.title = prevTitle;
-      if (meta) meta.setAttribute("content", prevDesc);
-    };
-  }, [title, description]);
+    if (options?.noindex) {
+      setMetaTag("name", "robots", "noindex, nofollow, noarchive");
+    } else {
+      const existingRobots = document.querySelector('meta[name="robots"]');
+      if (existingRobots) existingRobots.remove();
+    }
+  }, [fullTitle, description, canonicalUrl, ogType, image, options?.noindex]);
 }
