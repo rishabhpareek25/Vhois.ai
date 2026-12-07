@@ -1,21 +1,21 @@
 ---
-title: "DPDP Act & Call Recording Compliance in India: The 2026 Enterprise Checklist"
-slug: "dpdp-act-call-recording-compliance-checklist-indian-enterprises"
-description: "A practical 2026 checklist for Indian CISOs, DPOs, and BFSI compliance leaders to align call recording and AI speech analytics with India's DPDP Act."
-targetKeyword: "DPDP Act call recording compliance India"
-category: "BFSI & Compliance"
-coverImage: "/blog-media/dpdp-compliance-india.jpg"
-directAnswer: "Under India's Digital Personal Data Protection (DPDP) Act, recorded customer phone calls containing identifiable personal data require clear notice and informed consent, purpose limitation, strict security safeguards, controlled retention, and verifiable audit trails. Enterprises achieve compliance at scale by pairing India-first data residency and single-tenant isolation with automated consent and disclosure verification across 100% of calls."
-author: "Vhois AI Editorial Team"
-publishedAt: "2026-12-06"
-readTime: "7 min read"
+title: 'DPDP Act & Call Recording Compliance in India: The 2026 Enterprise Checklist'
+slug: dpdp-act-call-recording-compliance-checklist-indian-enterprises
+description: A practical 2026 checklist for Indian CISOs, DPOs, and BFSI compliance leaders to align call recording and AI speech analytics with India's DPDP Act.
+targetKeyword: DPDP Act call recording compliance India
+category: BFSI & Compliance
+coverImage: /blog-media/dpdp-compliance-india.jpg
+directAnswer: Under India's Digital Personal Data Protection (DPDP) Act, recorded customer phone calls containing identifiable personal data require clear notice and informed consent, purpose limitation, strict security safeguards, controlled retention, and verifiable audit trails. Enterprises achieve compliance at scale by pairing India-first data residency and single-tenant isolation with automated consent and disclosure verification across 100% of calls.
+author: VhoisAI Editorial Team
+publishedAt: 2026-12-06
+readTime: 7 min read
 faqs:
-  - question: "Does India's DPDP Act apply to recorded customer support and sales calls?"
-    answer: "Yes. Whenever a recorded phone call or voice transcript captures digital personal data that can identify an individual—such as name, phone number, policy ID, or financial details—the organization acting as a Data Fiduciary must follow DPDP Act obligations for notice, consent, security, and retention."
-  - question: "How can contact centers verify verbal consent across thousands of daily calls?"
-    answer: "Manual auditing covers less than 2% of calls. Enterprises use automated conversation intelligence to verify that recording notices and mandatory disclosures were spoken clearly and acknowledged by the customer across 100% of calls, including Hinglish and regional conversations."
-  - question: "What security controls should CISOs demand from a voice AI vendor in India?"
-    answer: "CISOs should require encryption in transit and at rest, strict single-tenant data isolation, role-based access controls (RBAC), India data residency options, automated PII handling, configurable retention policies, and immutable audit logs."
+  - question: Does India's DPDP Act apply to recorded customer support and sales calls?
+    answer: Yes. Whenever a recorded phone call or voice transcript captures digital personal data that can identify an individual—such as name, phone number, policy ID, or financial details—the organization acting as a Data Fiduciary must follow DPDP Act obligations for notice, consent, security, and retention.
+  - question: How can contact centers verify verbal consent across thousands of daily calls?
+    answer: Manual auditing covers less than 2% of calls. Enterprises use automated conversation intelligence to verify that recording notices and mandatory disclosures were spoken clearly and acknowledged by the customer across 100% of calls, including Hinglish and regional conversations.
+  - question: What security controls should CISOs demand from a voice AI vendor in India?
+    answer: CISOs should require encryption in transit and at rest, strict single-tenant data isolation, role-based access controls (RBAC), India data residency options, automated PII handling, configurable retention policies, and immutable audit logs.
 ---
 
 For Indian CISOs, Data Protection Officers (DPOs), and BFSI Compliance Heads, voice recordings are quietly becoming one of the highest-risk data assets in the enterprise. Every day, customer calls capture phone numbers, PAN or account details, medical context, loan terms, and verbal consent—often across dozens of languages and legacy dialers.
