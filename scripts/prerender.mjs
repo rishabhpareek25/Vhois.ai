@@ -115,6 +115,46 @@ const STATIC_ROUTES = [
     changefreq: "weekly",
   },
   {
+    path: "/tools",
+    title: "Free Conversation Intelligence & Call QA Tools | VhoisAI",
+    description:
+      "Free interactive tools for sales leaders and contact center QA managers: Call Center QA ROI Calculator, Sales Call Scorecard Builder, Platform Comparisons, and Security Trust Center.",
+    priority: "0.9",
+    changefreq: "weekly",
+  },
+  {
+    path: "/tools/call-qa-roi-calculator",
+    title: "Free Call Center QA Cost & ROI Calculator (INR & USD) | VhoisAI",
+    description:
+      "Calculate the real cost of manual call auditing, your unaudited call blindspot, and ROI of moving from 2% sampling to 100% automated AI call QA.",
+    priority: "0.9",
+    changefreq: "monthly",
+  },
+  {
+    path: "/tools/sales-call-scorecard",
+    title: "Free Sales Call Audit Scorecard & Call QA Template Builder | VhoisAI",
+    description:
+      "Grade sales, support, BFSI, or collections calls interactively and download a weighted CSV QA scorecard template for Excel or Google Sheets—free, no signup.",
+    priority: "0.9",
+    changefreq: "monthly",
+  },
+  {
+    path: "/compare",
+    title: "Compare Conversation Intelligence vs Call Recording & Manual QA | VhoisAI",
+    description:
+      "Objective 2026 buyer comparisons: Conversation Intelligence vs. Call Recording, AI Call Monitoring vs. Manual QA, Speech-to-Text, and Western-only tools.",
+    priority: "0.9",
+    changefreq: "monthly",
+  },
+  {
+    path: "/security",
+    title: "Enterprise Security, Privacy & DPDP Trust Center | VhoisAI",
+    description:
+      "Explore VhoisAI's enterprise security controls: encryption in transit and at rest, zero public AI training guarantee, single-tenant isolation, RBAC, and India data residency.",
+    priority: "0.85",
+    changefreq: "monthly",
+  },
+  {
     path: "/privacy",
     title: "Privacy Policy | VhoisAI",
     description: "Privacy Policy for VhoisAI enterprise conversation intelligence services.",

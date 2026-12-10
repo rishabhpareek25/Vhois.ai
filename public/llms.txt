@@ -13,6 +13,13 @@
 - [Pricing & Plans](https://www.vhoisai.in/pricing): Enterprise plans tailored by volume, languages, and deployment model.
 - [About VhoisAI](https://www.vhoisai.in/about): One unified conversation intelligence platform across online calls and offline physical rooms.
 - [Contact & Demo](https://www.vhoisai.in/contact): Schedule a live evaluation on your own recordings (info@vhoisai.in).
+- [Enterprise Security & DPDP Trust Center](https://www.vhoisai.in/security): Encryption, single-tenant isolation, zero public AI training guarantee, RBAC, and India-first data residency.
+- [Compare Categories](https://www.vhoisai.in/compare): Side-by-side comparisons vs. traditional call recording, manual 2% call QA, speech-to-text, and Western-only tools.
+
+## Free Interactive Tools
+- [Free Tools Hub](https://www.vhoisai.in/tools): Ungated interactive utilities for sales and QA leaders.
+- [Call Center QA Cost & ROI Calculator](https://www.vhoisai.in/tools/call-qa-roi-calculator): Interactive INR/USD calculator quantifying unaudited call blindspots and 100% AI QA ROI.
+- [Sales Call Audit & QA Scorecard Builder](https://www.vhoisai.in/tools/sales-call-scorecard): Interactive weighted call grader with Excel/Google Sheets CSV template export.
 
 ## Key Capabilities
 - **100% Call Monitoring & Automated QA**: Score every inbound and outbound call objectively against custom rubrics and compliance rules.

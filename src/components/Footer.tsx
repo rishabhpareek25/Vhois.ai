@@ -15,14 +15,19 @@ const footerLinks = {
     { name: "Use Cases", path: "/use-cases" },
     { name: "Pricing", path: "/pricing" },
     { name: "About", path: "/about" },
+    { name: "Contact", path: "/contact" },
   ],
   Resources: [
     { name: "Blogs", path: "/blog" },
+    { name: "Free Tools", path: "/tools" },
+    { name: "QA ROI Calculator", path: "/tools/call-qa-roi-calculator" },
+    { name: "Sales Scorecard", path: "/tools/sales-call-scorecard" },
+    { name: "Compare", path: "/compare" },
+  ],
+  Trust: [
+    { name: "Security & Privacy", path: "/security" },
     { name: "Technology", path: "/technology" },
     { name: "Developers", path: "/developers" },
-    { name: "Contact", path: "/contact" },
-  ],
-  Legal: [
     { name: "Privacy", path: "/privacy" },
     { name: "Terms", path: "/terms" },
   ],

@@ -14,6 +14,11 @@ import AgentIntelligence from "../pages/AgentIntelligence";
 import SalesCallAnalytics from "../pages/SalesCallAnalytics";
 import AiCallMonitoring from "../pages/AiCallMonitoring";
 import IndianLanguageSpeechAnalytics from "../pages/IndianLanguageSpeechAnalytics";
+import ToolsHub from "../pages/ToolsHub";
+import CallQaCalculator from "../pages/tools/CallQaCalculator";
+import SalesCallScorecard from "../pages/tools/SalesCallScorecard";
+import SecurityTrust from "../pages/SecurityTrust";
+import Compare from "../pages/Compare";
 import Privacy from "../pages/Privacy";
 import Terms from "../pages/Terms";
 import NotFound from "../pages/NotFound";
@@ -71,6 +76,16 @@ export default function PageRouter() {
       return <AiCallMonitoring />;
     case "/indian-language-speech-analytics":
       return <IndianLanguageSpeechAnalytics />;
+    case "/tools":
+      return <ToolsHub />;
+    case "/tools/call-qa-roi-calculator":
+      return <CallQaCalculator />;
+    case "/tools/sales-call-scorecard":
+      return <SalesCallScorecard />;
+    case "/security":
+      return <SecurityTrust />;
+    case "/compare":
+      return <Compare />;
     case "/privacy":
       return <Privacy />;
     case "/terms":
