@@ -6,11 +6,12 @@ import {
   ChevronDown,
   ChevronRight,
   Scale,
+  Sparkles,
   XCircle,
 } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import JsonLd from "../components/seo/JsonLd";
-import { buildBreadcrumbJsonLd, buildFaqJsonLd, type FaqItem } from "../lib/seoConfig";
+import { buildBreadcrumbJsonLd, type FaqItem } from "../lib/seoConfig";
 
 type ComparisonKey = "recording" | "manual_qa" | "speech_to_text" | "western_bots";
 
@@ -31,7 +32,7 @@ const TRACKS: ComparisonTrack[] = [
     tabLabel: "vs. Call Recording",
     heading: "Conversation Intelligence vs. Traditional Call Recording Software",
     summary:
-      "Call recorders only archive raw audio files for storage. An enterprise conversation intelligence platform turns every recording into searchable transcripts, buying signals, compliance alerts, and coaching scorecards automatically.",
+      "Call recorders archive raw audio files for storage. An enterprise conversation intelligence platform turns every recording into searchable transcripts, buying signals, compliance alerts, and coaching scorecards automatically.",
     otherLabel: "Traditional Call Recording",
     rows: [
       {
@@ -65,8 +66,8 @@ const TRACKS: ComparisonTrack[] = [
     tabLabel: "vs. Manual Call QA",
     heading: "AI Call Monitoring vs. Manual 2% Call Quality Assurance",
     summary:
-      "Human QA analysts do high-value coaching, not repetitive listening. Automating first-pass scoring across 100% of calls lets supervisors spend their time fixing root causes instead of hunting through random recordings.",
-    otherLabel: "Manual Call Sampling (1%–2%)",
+      "Human QA analysts excel at high-value coaching, not repetitive listening. Automating first-pass scoring across 100% of calls lets supervisors spend their time fixing root causes instead of hunting through random recordings.",
+    otherLabel: "Manual Call Sampling (1% to 2%)",
     rows: [
       {
         criteria: "Percentage of calls audited",
@@ -92,7 +93,7 @@ const TRACKS: ComparisonTrack[] = [
     whenOtherFits:
       "A very small team handling fewer than 50 calls per week where a founder listens to every call personally.",
     whenVhoisFits:
-      "Growing sales floors, BPOs, and BFSI contact centers handling thousands of calls where a 98% QA blindspot creates churn or regulatory exposure.",
+      "Growing sales floors, BPOs, and BFSI contact centers handling thousands of calls where a 98% QA blindspot creates churn or compliance exposure.",
   },
   {
     id: "speech_to_text",
@@ -120,7 +121,7 @@ const TRACKS: ComparisonTrack[] = [
       {
         criteria: "Enterprise governance",
         other: "Consumer SaaS sharing defaults",
-        vhois: "RBAC, single-tenant options & India-first data residency",
+        vhois: "RBAC, enterprise isolation & regional deployment options",
       },
     ],
     whenOtherFits:
@@ -133,7 +134,7 @@ const TRACKS: ComparisonTrack[] = [
     tabLabel: "vs. Western-Only Tools",
     heading: "VhoisAI vs. Western-Only Revenue Intelligence Platforms",
     summary:
-      "Global platforms built for Silicon Valley SaaS teams excel on clean US English Zoom calls, but struggle when Indian and APAC enterprises need Hinglish fluency, contact center telephony QA, offline room capture, and India data residency.",
+      "Global platforms built for Silicon Valley SaaS teams excel on clean US English Zoom calls, but struggle when Indian and APAC enterprises need Hinglish fluency, contact center telephony QA, offline room capture, and India deployment options.",
     otherLabel: "Western-Only Meeting Platforms",
     rows: [
       {
@@ -154,7 +155,7 @@ const TRACKS: ComparisonTrack[] = [
       {
         criteria: "Data residency & pricing fit",
         other: "US/EU defaults with high USD seat minimums",
-        vhois: "India-first governance & transparent INR-aligned enterprise tiers",
+        vhois: "India-region deployment options & INR-aligned enterprise tiers",
       },
     ],
     whenOtherFits:
@@ -173,7 +174,7 @@ const FAQS: FaqItem[] = [
   {
     question: "How should an enterprise choose an AI call monitoring platform in 2026?",
     answer:
-      "Always test shortlisted platforms on 10 real, noisy recordings from your own floor, including natural Hinglish code-switching and rapid interruptions, and verify speaker attribution accuracy, QA rubric flexibility, and India data residency options.",
+      "Always test shortlisted platforms on 10 real, noisy recordings from your own floor, including natural Hinglish code-switching and rapid interruptions, and verify speaker attribution accuracy, QA rubric flexibility, and regional data governance.",
   },
 ];
 
@@ -189,21 +190,27 @@ export default function Compare() {
   const active = TRACKS.find((t) => t.id === activeId) || TRACKS[0];
 
   return (
-    <div className="min-h-screen bg-white pb-20">
+    <div className="min-h-screen bg-white pb-24 overflow-x-clip">
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Compare", path: "/compare" },
         ])}
       />
-      <JsonLd data={buildFaqJsonLd(FAQS)} />
 
-      {/* Header */}
-      <section className="pt-24 sm:pt-28 pb-10 bg-gradient-to-b from-slate-50/90 via-white to-white border-b border-gray-100">
-        <div className="page-bleed max-w-5xl mx-auto">
+      {/* Ambient Header with Floating Glass Track Switcher */}
+      <section className="relative pt-24 sm:pt-28 pb-12 bg-gradient-to-b from-[#f5f8ff] via-white to-white border-b border-gray-100 overflow-hidden">
+        <div
+          className="absolute inset-0 pointer-events-none opacity-50"
+          style={{
+            backgroundImage: "radial-gradient(rgba(79, 70, 229, 0.11) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+        <div className="relative z-10 page-bleed max-w-6xl mx-auto">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs font-medium text-gray-500 mb-5"
+            className="flex items-center gap-1.5 text-xs font-medium text-gray-500 mb-6"
           >
             <Link to="/" className="hover:text-primary-600 transition-colors">
               Home
@@ -212,29 +219,30 @@ export default function Compare() {
             <span className="text-primary-700 font-semibold">Compare</span>
           </nav>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 border border-primary-200 text-xs font-bold text-primary-700 mb-4">
-            <Scale className="w-3.5 h-3.5" />
-            2026 Enterprise Buyer Comparison Hub
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-primary-200 text-xs font-bold text-primary-700 shadow-xs mb-4">
+              <Scale className="w-3.5 h-3.5" />
+              2026 Enterprise Buyer Comparison Studio
+            </div>
+            <h1 className="font-display font-bold text-4xl sm:text-5xl text-gray-900 tracking-tight leading-[1.08]">
+              How VhoisAI compares across{" "}
+              <span className="text-gradient">conversation categories.</span>
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-gray-600 leading-relaxed">
+              Objective, side-by-side comparisons to help RevOps, QA, and Compliance leaders decide when basic tools are enough, and when an Enterprise Conversation Intelligence Platform pays for itself.
+            </p>
           </div>
-          <h1 className="font-display font-bold text-3xl sm:text-5xl text-gray-900 tracking-tight leading-tight max-w-4xl">
-            How VhoisAI compares across{" "}
-            <span className="text-gradient">conversation categories.</span>
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">
-            Honest, side-by-side comparisons to help RevOps, QA, and Compliance leaders decide when basic tools are enough, and when an Enterprise Conversation Intelligence Platform pays for itself.
-          </p>
 
-          {/* Interactive Track Tabs */}
-          <div className="mt-7 flex flex-wrap gap-2">
+          <div className="mt-8 inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white/90 backdrop-blur-md border border-gray-200/90 shadow-sm">
             {TRACKS.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setActiveId(t.id)}
-                className={`px-4 py-2 rounded-full text-xs font-bold border transition-all ${
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                   activeId === t.id
-                    ? "bg-primary-600 text-white border-primary-600 shadow-sm"
-                    : "bg-white text-gray-700 border-gray-200 hover:border-primary-300"
+                    ? "bg-slate-900 text-white shadow-sm"
+                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
                 }`}
               >
                 {t.tabLabel}
@@ -244,28 +252,28 @@ export default function Compare() {
         </div>
       </section>
 
-      {/* Active Comparison Matrix */}
-      <section className="py-12">
-        <div className="page-bleed max-w-5xl mx-auto">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-gray-900 tracking-tight">
-            {active.heading}
-          </h2>
-          <p className="mt-2.5 text-base text-gray-600 leading-relaxed max-w-3xl mb-7">
-            {active.summary}
-          </p>
+      {/* Active Comparison Workspace */}
+      <section className="py-14">
+        <div className="page-bleed max-w-6xl mx-auto">
+          <div className="max-w-3xl mb-8">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-gray-900 tracking-tight">
+              {active.heading}
+            </h2>
+            <p className="mt-3 text-base text-gray-600 leading-relaxed">{active.summary}</p>
+          </div>
 
-          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm mb-8">
+          <div className="overflow-hidden rounded-3xl border border-gray-200/90 bg-white shadow-lg shadow-slate-900/5 mb-10">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm border-collapse">
                 <thead>
                   <tr className="bg-slate-50 border-b border-gray-200">
-                    <th className="px-5 py-3.5 font-bold text-xs uppercase tracking-wider text-gray-600">
+                    <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-gray-600">
                       Evaluation Criteria
                     </th>
-                    <th className="px-5 py-3.5 font-bold text-xs uppercase tracking-wider text-gray-500">
+                    <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-gray-500">
                       {active.otherLabel}
                     </th>
-                    <th className="px-5 py-3.5 font-bold text-xs uppercase tracking-wider text-primary-700 bg-primary-50/50">
+                    <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-primary-700 bg-primary-50/70">
                       VhoisAI Platform
                     </th>
                   </tr>
@@ -273,14 +281,14 @@ export default function Compare() {
                 <tbody className="divide-y divide-gray-100">
                   {active.rows.map((r) => (
                     <tr key={r.criteria} className="hover:bg-slate-50/60 transition-colors">
-                      <td className="px-5 py-3.5 font-semibold text-gray-900">{r.criteria}</td>
-                      <td className="px-5 py-3.5 text-gray-600">
+                      <td className="px-6 py-4 font-semibold text-gray-900">{r.criteria}</td>
+                      <td className="px-6 py-4 text-gray-600">
                         <span className="inline-flex items-start gap-2">
                           <XCircle className="w-4 h-4 text-gray-400 shrink-0 mt-0.5" />
                           <span>{r.other}</span>
                         </span>
                       </td>
-                      <td className="px-5 py-3.5 text-gray-900 font-medium bg-primary-50/20">
+                      <td className="px-6 py-4 text-gray-900 font-medium bg-primary-50/25">
                         <span className="inline-flex items-start gap-2">
                           <CheckCircle2 className="w-4 h-4 text-primary-600 shrink-0 mt-0.5" />
                           <span>{r.vhois}</span>
@@ -293,32 +301,42 @@ export default function Compare() {
             </div>
           </div>
 
-          {/* Honest Fit Callouts */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
-            <div className="rounded-2xl border border-gray-200 bg-slate-50/70 p-6">
-              <p className="text-xs font-mono font-bold uppercase tracking-wider text-gray-500 mb-2">
+          {/* Editorial Fit Split */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+            <div className="rounded-3xl bg-slate-50/90 p-7 border border-gray-200/70">
+              <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-gray-500 mb-2">
+                Honest Fit · Alternative
+              </p>
+              <h3 className="font-display font-bold text-lg text-gray-900 mb-2">
                 When {active.otherLabel} Is Enough
-              </p>
-              <p className="text-sm text-gray-700 leading-relaxed">{active.whenOtherFits}</p>
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{active.whenOtherFits}</p>
             </div>
-            <div className="rounded-2xl border border-primary-200 bg-primary-50/40 p-6">
-              <p className="text-xs font-mono font-bold uppercase tracking-wider text-primary-700 mb-2">
-                When VhoisAI Wins
+            <div className="rounded-3xl bg-gradient-to-br from-primary-50/80 via-white to-sky-50/60 p-7 border border-primary-200 shadow-sm">
+              <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-primary-700 mb-2">
+                Enterprise Advantage
               </p>
+              <h3 className="font-display font-bold text-lg text-gray-900 mb-2">
+                When VhoisAI Wins
+              </h3>
               <p className="text-sm text-gray-800 font-medium leading-relaxed">
                 {active.whenVhoisFits}
               </p>
             </div>
           </div>
 
-          {/* CTA */}
-          <div className="rounded-3xl bg-slate-900 p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+          {/* Spotlight Evaluation CTA */}
+          <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-[#0d1633] to-primary-950 p-8 sm:p-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl">
             <div>
-              <h3 className="font-display font-bold text-2xl">
-                Run a fair 14-day bake-off on your real recordings
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-widest text-sky-300 mb-2">
+                <Sparkles className="w-3.5 h-3.5" />
+                14-Day Bake-Off
+              </span>
+              <h3 className="font-display font-bold text-2xl sm:text-3xl">
+                Run a fair evaluation on your own real recordings
               </h3>
               <p className="text-sm text-slate-300 mt-1.5 max-w-xl">
-                Test VhoisAI side by side against your current tool using noisy Hinglish &amp; English calls from your own floor.
+                Benchmark VhoisAI side by side against your current tool using noisy Hinglish and English calls from your own floor.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
@@ -341,37 +359,34 @@ export default function Compare() {
       </section>
 
       {/* FAQs */}
-      <section className="py-10 border-t border-gray-100">
+      <section className="py-12 border-t border-gray-100">
         <div className="page-bleed max-w-4xl mx-auto">
           <h2 className="font-display font-bold text-2xl text-gray-900 mb-6 text-center">
             Comparison FAQs
           </h2>
-          <div className="space-y-3">
+          <div className="divide-y divide-gray-200 border-y border-gray-200">
             {FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div
-                  key={faq.question}
-                  className="rounded-2xl border border-gray-200 bg-gray-50/50 overflow-hidden"
-                >
+                <div key={faq.question} className="py-1">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4"
+                    className="w-full py-5 text-left flex items-center justify-between gap-4"
                   >
-                    <h3 className="font-semibold text-sm sm:text-base text-gray-900">
+                    <h3 className="font-display font-bold text-base sm:text-lg text-gray-900">
                       {faq.question}
                     </h3>
                     <ChevronDown
-                      className={`w-4 h-4 text-gray-500 shrink-0 transition-transform ${
-                        isOpen ? "rotate-180 text-primary-600" : ""
+                      className={`w-5 h-5 text-primary-600 shrink-0 transition-transform ${
+                        isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
                   <div
                     className={
-                      isOpen ? "px-5 pb-4 text-sm text-gray-600 leading-relaxed" : "hidden"
+                      isOpen ? "pb-5 text-sm sm:text-base text-gray-600 leading-relaxed" : "hidden"
                     }
                   >
                     {faq.answer}

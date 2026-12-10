@@ -37,8 +37,13 @@ export default function HomeHero() {
           Find them.
         </h1>
 
+        {/* Crisp Category Sub-Headline */}
+        <p className="mt-3 text-sm sm:text-base font-semibold tracking-tight text-primary-700/90">
+          Enterprise Conversation Intelligence for Sales, Customer Support &amp; Operations Teams
+        </p>
+
         {/* First-100-Words High-Intent Positioning Copy */}
-        <p className="mt-4 text-lg sm:text-xl text-gray-500 max-w-3xl mx-auto leading-relaxed">
+        <p className="mt-3 text-lg sm:text-xl text-gray-500 max-w-3xl mx-auto leading-relaxed">
           <strong>VhoisAI</strong> helps enterprises analyze <strong>100% of customer conversations</strong>, across phone calls, virtual meetings, and physical rooms, to power{" "}
           <Link to="/sales-call-analytics" className="text-gray-800 font-semibold hover:text-primary-600 transition-colors">
             sales call analytics

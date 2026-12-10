@@ -220,12 +220,12 @@ export default function UseCases() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { title: "Call Centers", link: "/agent-intelligence", live: true, desc: "100% call audit for Indian contact centers" },
-              { title: "Podcast Transcription", link: null, live: false, desc: "Searchable archives for long-form audio" },
-              { title: "Voice Assistants", link: null, live: false, desc: "Analyze user queries and intent" },
-              { title: "Meeting Notes", link: null, live: false, desc: "Automated extraction of action items" },
-              { title: "Accessibility Tools", link: null, live: false, desc: "Real-time captions for live events" },
-              { title: "Content Creation", link: null, live: false, desc: "Transcribe interviews and field recordings" },
+              { title: "Sales Call Analytics", link: "/sales-call-analytics", live: true, desc: "Uncover buying signals, pricing objections, and missed follow-ups across 100% of sales calls" },
+              { title: "AI Call Monitoring & QA", link: "/ai-call-monitoring", live: true, desc: "Replace 2% manual call sampling with 100% automated call quality assurance scorecards" },
+              { title: "Indian Language Speech Analytics", link: "/indian-language-speech-analytics", live: true, desc: "Purpose-built for mid-sentence Hindi-English code-switching and regional enterprise speech" },
+              { title: "Agent Intelligence", link: "/agent-intelligence", live: true, desc: "Automated QA auditing, compliance verification, and coaching intelligence for contact centers" },
+              { title: "Call Center QA ROI Calculator", link: "/tools/call-qa-roi-calculator", live: false, desc: "Quantify your annual unaudited call blindspot and manual QA overhead in INR or USD" },
+              { title: "Category Comparisons", link: "/compare", live: false, desc: "Compare conversation intelligence against call recording, manual QA, and basic transcription" },
             ].map((item, index) => {
               const card = (
                 <div className={`p-6 sm:p-8 rounded-2xl bg-white border border-gray-200 shadow-sm hover:shadow-xl hover:border-primary-200 transition-all duration-300 h-full flex flex-col ${item.live ? "ring-1 ring-primary-500/10" : ""}`}>

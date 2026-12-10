@@ -166,10 +166,13 @@ export default function DiarizationExplodedShowcase() {
             <span>Speaker Diarization · End to End</span>
           </div>
 
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-gray-900 tracking-tight leading-[1.08]">
+          <p
+            aria-hidden="true"
+            className="font-display font-bold text-3xl sm:text-4xl text-gray-900 tracking-tight leading-[1.08]"
+          >
             One messy call.{" "}
             <span className="text-gradient">Five crystal-clear layers.</span>
-          </h2>
+          </p>
         </div>
       </div>
 

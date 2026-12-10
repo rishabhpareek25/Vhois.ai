@@ -113,12 +113,12 @@ export default function Technology() {
               <div className="p-4 rounded-xl bg-void-100 inline-block mb-4">
                 <Database className="w-8 h-8 text-neon-cyan" />
               </div>
-              <h3 className="font-mono font-bold text-2xl mb-3">Edge Processing</h3>
-              <p className="text-mist mb-4">Data processed at 200+ edge locations globally</p>
+              <h3 className="font-mono font-bold text-2xl mb-3">Audio Preprocessing</h3>
+              <p className="text-mist mb-4">Clean ingestion for noisy telephony, meetings, and room audio</p>
               <ul className="space-y-2 text-sm">
-                <li className="text-platinum">• Automatic failover</li>
-                <li className="text-platinum">• Load balancing</li>
-                <li className="text-platinum">• Geographic routing</li>
+                <li className="text-platinum">• Background noise filtering</li>
+                <li className="text-platinum">• Multi-format call ingestion</li>
+                <li className="text-platinum">• Reliable queue-based processing</li>
               </ul>
             </Card>
           </motion.div>
@@ -132,12 +132,12 @@ export default function Technology() {
               <div className="p-4 rounded-xl bg-void-100 inline-block mb-4">
                 <Cloud className="w-8 h-8 text-neon-purple" />
               </div>
-              <h3 className="font-mono font-bold text-2xl mb-3">Cloud Intelligence</h3>
-              <p className="text-mist mb-4">Advanced AI models running on GPU clusters</p>
+              <h3 className="font-mono font-bold text-2xl mb-3">Multilingual Speech AI</h3>
+              <p className="text-mist mb-4">Purpose-built models for Indian accents and Hinglish switching</p>
               <ul className="space-y-2 text-sm">
-                <li className="text-platinum">• Neural networks</li>
-                <li className="text-platinum">• Transfer learning</li>
-                <li className="text-platinum">• Model optimization</li>
+                <li className="text-platinum">• Speaker-attributed transcripts</li>
+                <li className="text-platinum">• Code-switched intent extraction</li>
+                <li className="text-platinum">• Custom domain vocabulary tuning</li>
               </ul>
             </Card>
           </motion.div>
@@ -151,12 +151,12 @@ export default function Technology() {
               <div className="p-4 rounded-xl bg-void-100 inline-block mb-4">
                 <Server className="w-8 h-8 text-neon-green" />
               </div>
-              <h3 className="font-mono font-bold text-2xl mb-3">Global Distribution</h3>
-              <p className="text-mist mb-4">Multi-region deployment with instant scaling</p>
+              <h3 className="font-mono font-bold text-2xl mb-3">Enterprise Reliability</h3>
+              <p className="text-mist mb-4">Managed cloud architecture scoped to your call volume</p>
               <ul className="space-y-2 text-sm">
-                <li className="text-platinum">• Auto-scaling</li>
-                <li className="text-platinum">• Zero downtime</li>
-                <li className="text-platinum">• Disaster recovery</li>
+                <li className="text-platinum">• Elastic batch &amp; stream scaling</li>
+                <li className="text-platinum">• Dedicated deployment options</li>
+                <li className="text-platinum">• Automated monitoring &amp; backups</li>
               </ul>
             </Card>
           </motion.div>

@@ -72,7 +72,7 @@ export default function Developers() {
               <span className="text-void-600">built for production.</span>
             </>
           }
-          description={`${COMPANY.productSummary} Connect your calls, dialers, and CRMs with production-ready APIs.`}
+          description={`${COMPANY.productSummary} Guided enterprise integrations are available today during workspace onboarding, with self-serve APIs and SDKs on our developer roadmap.`}
         >
           <Link to="/contact">
             <Button variant="primary" size="md">
@@ -113,7 +113,7 @@ export default function Developers() {
           >
             <div className="flex items-center gap-2 text-void-600 mb-4 text-xs uppercase tracking-widest">
               <Code2 className="w-4 h-4" />
-              Planned API surface
+              Enterprise Integration Endpoints (Beta / Guided Onboarding)
             </div>
             <pre className="text-void-600 leading-relaxed overflow-x-auto">
 {`POST /v1/transcribe
@@ -122,7 +122,7 @@ GET  /v1/conversations/{id}
 POST /v1/webhooks`}
             </pre>
             <p className="text-xs text-void-700 mt-4">
-              API keys and onboarding docs are provided directly upon workspace setup.
+              Available via private enterprise onboarding today. Public self-serve API documentation and sandbox keys are on our upcoming roadmap.
             </p>
           </motion.div>
 
@@ -134,7 +134,7 @@ POST /v1/webhooks`}
           >
             <div className="flex items-center gap-2 text-void-600 mb-4 text-xs font-mono uppercase tracking-widest">
               <Server className="w-4 h-4" />
-              Roadmap
+              Self-Serve Developer Roadmap
             </div>
             <ul className="space-y-3">
               {ROADMAP.map((item) => (

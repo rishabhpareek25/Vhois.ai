@@ -450,95 +450,123 @@ export default function SalesCallScorecard() {
             })}
           </div>
 
-          {/* Right: Live Grade & Export Card */}
+          {/* Right: Live Dark Radial Grade & Export Panel */}
           <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
-            <div className="rounded-3xl border border-primary-200 bg-gradient-to-br from-primary-50/70 via-white to-sky-50/50 p-6 shadow-sm">
-              <div className="flex items-center justify-between mb-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-primary-700">
-                  <Award className="w-4 h-4" />
-                  Weighted Call Score
-                </span>
-                <span className="px-3 py-1 rounded-full bg-primary-600 text-white text-xs font-mono font-bold">
-                  {summary.grade}
-                </span>
-              </div>
+            <div className="relative rounded-3xl bg-gradient-to-br from-slate-900 via-[#0e1735] to-slate-950 p-6 text-white shadow-xl overflow-hidden">
+              <div className="absolute -top-20 -right-20 w-48 h-48 bg-primary-500/25 blur-3xl rounded-full pointer-events-none" />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-sky-300">
+                    <Award className="w-4 h-4" />
+                    Weighted Call Score
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-primary-500/25 border border-primary-400/40 text-white text-xs font-mono font-bold">
+                    {summary.grade}
+                  </span>
+                </div>
 
-              <div className="font-display font-bold text-5xl text-gray-900">
-                {summary.pct}
-                <span className="text-xl text-gray-400 font-medium">/100</span>
-              </div>
+                {/* Animated SVG Radial Ring */}
+                <div className="flex items-center gap-5 my-4">
+                  <div className="relative w-24 h-24 shrink-0">
+                    <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="9" />
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="42"
+                        fill="none"
+                        stroke="#38bdf8"
+                        strokeWidth="9"
+                        strokeLinecap="round"
+                        strokeDasharray={2 * Math.PI * 42}
+                        strokeDashoffset={2 * Math.PI * 42 * (1 - summary.pct / 100)}
+                        className="transition-all duration-300"
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="font-display font-bold text-2xl text-white">
+                        {summary.pct}
+                      </span>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-xs font-mono text-slate-400 uppercase tracking-wider">
+                      Rubric Attainment
+                    </div>
+                    <div className="font-display font-bold text-xl text-white mt-0.5">
+                      {summary.pct}% / 100%
+                    </div>
+                    <p className="text-xs text-slate-300 mt-1">
+                      {activePreset.criteria.length} weighted criteria active
+                    </p>
+                  </div>
+                </div>
 
-              <div className="mt-4 h-2.5 w-full rounded-full bg-gray-100 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-primary-600 via-sky-500 to-teal-400 transition-all duration-300"
-                  style={{ width: `${summary.pct}%` }}
-                />
-              </div>
-
-              <div className="mt-5 pt-4 border-t border-primary-100">
-                <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                  Auto-Generated Coaching Focus
-                </p>
-                {summary.weakest.length === 0 ? (
-                  <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 font-medium">
-                    Strong execution across all criteria. Consider saving this call to your team onboarding library.
+                <div className="mt-4 pt-4 border-t border-white/10">
+                  <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">
+                    Auto-Generated Coaching Focus
                   </p>
-                ) : (
-                  <ul className="space-y-1.5">
-                    {summary.weakest.map((w) => (
-                      <li
-                        key={w.label}
-                        className="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-xl p-2.5 leading-snug"
-                      >
-                        <strong>[{w.score}/5]</strong> {w.label}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-              <div className="mt-5 space-y-2.5">
-                <button
-                  type="button"
-                  onClick={handleDownloadCsv}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold shadow-sm transition-colors"
-                >
-                  <Download className="w-4 h-4" />
-                  Download CSV Scorecard Template
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopyCoaching}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-gray-200 hover:border-primary-300 text-gray-700 text-xs font-bold transition-colors"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700">Coaching Notes Copied</span>
-                    </>
+                  {summary.weakest.length === 0 ? (
+                    <p className="text-xs text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 rounded-xl p-3 font-medium">
+                      Strong execution across all criteria. Consider saving this call to your team onboarding library.
+                    </p>
                   ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy Coaching Summary</span>
-                    </>
+                    <ul className="space-y-1.5">
+                      {summary.weakest.map((w) => (
+                        <li
+                          key={w.label}
+                          className="text-xs text-rose-200 bg-rose-500/15 border border-rose-400/25 rounded-xl p-2.5 leading-snug"
+                        >
+                          <strong>[{w.score}/5]</strong> {w.label}
+                        </li>
+                      ))}
+                    </ul>
                   )}
-                </button>
+                </div>
+
+                <div className="mt-5 space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={handleDownloadCsv}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-primary-500 hover:bg-primary-400 text-white text-xs font-bold shadow-md transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download CSV Scorecard Template
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyCoaching}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold transition-colors"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="text-emerald-300">Coaching Notes Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy Coaching Summary</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-slate-900 p-5 text-white">
-              <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-sky-300">
+            <div className="rounded-2xl border border-primary-200 bg-gradient-to-br from-primary-50/70 via-white to-sky-50/50 p-5">
+              <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-primary-700">
                 Automate This Rubric
               </p>
-              <h3 className="font-display font-bold text-base mt-1">
+              <h3 className="font-display font-bold text-base text-gray-900 mt-1">
                 Grade 100% of calls automatically with VhoisAI
               </h3>
-              <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
                 Upload your exact scorecard and let VhoisAI grade every Hinglish &amp; English call in seconds.
               </p>
               <Link
                 to="/contact"
-                className="mt-4 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary-500 hover:bg-primary-400 text-white text-xs font-bold transition-colors"
+                className="mt-4 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition-colors"
               >
                 Book a Live Demo
                 <ArrowRight className="w-3.5 h-3.5" />

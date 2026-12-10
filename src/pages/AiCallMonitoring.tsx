@@ -130,7 +130,7 @@ const CONFIG: SolutionPageConfig = {
     {
       question: "Can VhoisAI monitor collections and BFSI compliance calls?",
       answer:
-        "Yes. BFSI and NBFC teams use VhoisAI to audit 100% of advisory, onboarding, and collections calls for mandatory disclosures, verbal consent, and empathetic, policy-compliant conduct.",
+        "Yes. VhoisAI is designed to support BFSI and NBFC teams with multilingual call monitoring and automated quality assurance, helping audit advisory, onboarding, and collections calls for mandatory disclosures, verbal consent, and policy-compliant conduct.",
     },
   ],
   relatedLinks: [
