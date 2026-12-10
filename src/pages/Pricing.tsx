@@ -34,8 +34,9 @@ const PLANS = [
 
 export default function Pricing() {
   usePageMeta(
-    "Pricing",
-    "Enterprise plans for Vhois AI conversation intelligence. Contact us for tailored pricing."
+    "Pricing | Enterprise Conversation Intelligence Plans | VhoisAI",
+    "Transparent enterprise pricing for VhoisAI sales call analytics, 100% automated call QA, and omnichannel conversation intelligence tailored to your volume and languages.",
+    { exactTitle: true, canonicalPath: "/pricing" }
   );
 
   return (

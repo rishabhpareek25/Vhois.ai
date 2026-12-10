@@ -53,7 +53,7 @@ export default function VhoisBrandLogo({
         <img
           src={lightSrc}
           srcSet={lightSrcSet}
-          alt={COMPANY.name}
+          alt={`${COMPANY.name} — Enterprise Conversation Intelligence Platform`}
           style={imgStyle}
           className={`block ${baseImgClass}`}
           loading="eager"
@@ -69,7 +69,7 @@ export default function VhoisBrandLogo({
         <img
           src={darkSrc}
           srcSet={darkSrcSet}
-          alt={COMPANY.name}
+          alt={`${COMPANY.name} — Enterprise Conversation Intelligence Platform`}
           style={imgStyle}
           className={`block ${baseImgClass}`}
           loading="eager"
@@ -84,7 +84,7 @@ export default function VhoisBrandLogo({
       <img
         src={lightSrc}
         srcSet={lightSrcSet}
-        alt={COMPANY.name}
+        alt={`${COMPANY.name} — Enterprise Conversation Intelligence Platform`}
         style={imgStyle}
         className={`block dark:hidden ${baseImgClass}`}
         loading="eager"
@@ -93,7 +93,7 @@ export default function VhoisBrandLogo({
       <img
         src={darkSrc}
         srcSet={darkSrcSet}
-        alt={COMPANY.name}
+        alt={`${COMPANY.name} — Enterprise Conversation Intelligence Platform`}
         style={imgStyle}
         className={`hidden dark:block ${baseImgClass}`}
         loading="eager"

@@ -8,8 +8,9 @@ import { buildBreadcrumbJsonLd } from "../lib/seoConfig";
 
 export default function Blog() {
   usePageMeta(
-    "Blogs & Insights",
-    "Research, architecture guides, and benchmarks on speaker diarization, Hinglish speech intelligence, and 100% contact center QA."
+    "Conversation Intelligence & Sales Analytics Blog | VhoisAI",
+    "Enterprise playbooks, buyer guides, and compliance checklists on conversation intelligence, sales call analytics, AI call QA, DPDP compliance, and Hinglish speech AI.",
+    { exactTitle: true, canonicalPath: "/blog" }
   );
 
   const [activeCategory, setActiveCategory] = useState("All");

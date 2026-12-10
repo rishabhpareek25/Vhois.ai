@@ -13,7 +13,7 @@ export default function HomeFaqSection() {
             Frequently Asked Questions
           </p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-gray-900 tracking-tight">
-            Everything you need to know about Vhois AI
+            Frequently Asked Questions About Conversation Intelligence
           </h2>
         </div>
 
@@ -31,20 +31,25 @@ export default function HomeFaqSection() {
                   aria-expanded={isOpen}
                   className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-white/80 transition-colors"
                 >
-                  <span className="font-semibold text-sm sm:text-base text-gray-900">
+                  <h3 className="font-semibold text-sm sm:text-base text-gray-900">
                     {faq.question}
-                  </span>
+                  </h3>
                   <ChevronDown
                     className={`w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200 ${
                       isOpen ? "rotate-180 text-primary-600" : ""
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
-                    {faq.answer}
-                  </div>
-                )}
+                {/* Always rendered in DOM for full Googlebot & AEO FAQ crawlability */}
+                <div
+                  className={
+                    isOpen
+                      ? "px-5 pb-4 text-sm text-gray-600 leading-relaxed"
+                      : "hidden"
+                  }
+                >
+                  {faq.answer}
+                </div>
               </div>
             );
           })}

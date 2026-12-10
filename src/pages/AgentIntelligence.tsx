@@ -1,4 +1,7 @@
 import { useCallback } from "react";
+import { usePageMeta } from "../hooks/usePageMeta";
+import JsonLd from "../components/seo/JsonLd";
+import { buildBreadcrumbJsonLd } from "../lib/seoConfig";
 import WaitlistParticleField from "../components/waitlist/WaitlistParticleField";
 import AgentIntelNav from "../components/agentIntelligence/AgentIntelNav";
 import AgentIntelHero from "../components/agentIntelligence/AgentIntelHero";
@@ -14,12 +17,24 @@ import AgentIntelPilotCTA from "../components/agentIntelligence/AgentIntelPilotC
 import { COMPANY } from "../data/company";
 
 export default function AgentIntelligence() {
+  usePageMeta(
+    "Agent Intelligence & Automated Call QA Software | VhoisAI",
+    "Audit 100% of contact center calls automatically. VhoisAI Agent Intelligence detects revenue leaks, script violations, compliance risks, and coaching moments.",
+    { exactTitle: true, canonicalPath: "/agent-intelligence" }
+  );
+
   const scrollToIntegrations = useCallback(() => {
     document.getElementById("integrations")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
   return (
     <div className="relative min-h-screen">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Agent Intelligence", path: "/agent-intelligence" },
+        ])}
+      />
       <WaitlistParticleField intensity={0.2} />
       <AgentIntelNav onIntegrationsClick={scrollToIntegrations} />
 

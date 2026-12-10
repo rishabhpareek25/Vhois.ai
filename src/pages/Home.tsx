@@ -17,8 +17,9 @@ import DiarizationExplodedShowcase from "../components/home/DiarizationExplodedS
 
 export default function Home() {
   usePageMeta(
-    "Home",
-    `${COMPANY.name} | Conversation intelligence for calls and meetings. Make spoken knowledge searchable and actionable.`
+    "VhoisAI | Enterprise Conversation Intelligence Platform",
+    "VhoisAI helps businesses analyze 100% of sales calls, monitor customer conversations, identify missed revenue opportunities, and automate call QA with AI.",
+    { exactTitle: true, canonicalPath: "/" }
   );
 
   return (

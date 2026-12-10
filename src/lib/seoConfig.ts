@@ -21,7 +21,8 @@ export function buildOrganizationJsonLd() {
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
-        name: COMPANY.name,
+        name: "VhoisAI",
+        alternateName: "Vhois AI",
         legalName: COMPANY.legalName,
         url: `${SITE_URL}/`,
         logo: {
@@ -29,7 +30,8 @@ export function buildOrganizationJsonLd() {
           url: `${SITE_URL}/brand-assets/vhois-mark-trimmed.png`,
         },
         email: COMPANY.email,
-        description: COMPANY.description,
+        description:
+          "Enterprise Conversation Intelligence Platform for analyzing sales calls, automating call quality assurance, monitoring customer conversations, and improving team performance across Indian and global languages.",
         areaServed: ["IN", "Global"],
         sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.instagram],
         contactPoint: [
@@ -45,7 +47,8 @@ export function buildOrganizationJsonLd() {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: `${SITE_URL}/`,
-        name: COMPANY.name,
+        name: "VhoisAI",
+        alternateName: "Vhois AI",
         description: COMPANY.description,
         publisher: { "@id": `${SITE_URL}/#organization` },
         inLanguage: "en-IN",
@@ -53,19 +56,21 @@ export function buildOrganizationJsonLd() {
       {
         "@type": "SoftwareApplication",
         "@id": `${SITE_URL}/#software`,
-        name: COMPANY.name,
+        name: "VhoisAI Enterprise Conversation Intelligence Platform",
         applicationCategory: "BusinessApplication",
-        operatingSystem: "Web, Cloud, On-Premise API",
+        applicationSubCategory: "Conversation Intelligence & Sales Call Analytics",
+        operatingSystem: "Web, Cloud, Enterprise API",
         url: `${SITE_URL}/`,
         description:
-          "Enterprise conversation intelligence platform for calls, virtual meetings, boardrooms, and in-person desks. Features diarization-first speaker separation, Hinglish and Indian regional speech recognition, 100% automated QA auditing, compliance verification, and CRM sync.",
+          "Enterprise Conversation Intelligence Platform for sales call analytics, AI call monitoring, 100% automated call quality assurance, missed follow-up detection, and multilingual Hinglish and Indian language speech analytics across phone calls, virtual meetings, and physical rooms.",
         publisher: { "@id": `${SITE_URL}/#organization` },
         featureList: [
-          "Diarization-first speaker separation with zero cross-speaker bleed",
-          "Hindi, English, Hinglish, and regional Indian language support",
-          "100% automated call center QA auditing and compliance alerts",
-          "Omnichannel capture across telephony, Zoom, Teams, Meet, and physical rooms",
-          "Automated CRM summaries, sentiment tracking, and action items",
+          "AI call monitoring and 100% automated call quality assurance scorecards",
+          "Sales call analytics for buying signals, objections, and deal progression",
+          "Missed follow-up and revenue leakage detection across customer interactions",
+          "Diarization-first speaker attribution with zero cross-speaker bleed",
+          "Native Hindi, English, Hinglish, and regional Indian language speech analytics",
+          "Unified capture across cloud telephony, Zoom, Teams, Meet, and physical rooms",
         ],
         offers: {
           "@type": "Offer",
@@ -75,6 +80,37 @@ export function buildOrganizationJsonLd() {
         },
       },
     ],
+  };
+}
+
+export function buildSolutionJsonLd({
+  name,
+  description,
+  path,
+  serviceType,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: serviceType,
+    operatingSystem: "Web, Cloud, Enterprise API",
+    url: canonicalFor(path),
+    description,
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: ["IN", "Global"],
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/pricing`,
+    },
   };
 }
 
@@ -108,23 +144,28 @@ export function buildBreadcrumbJsonLd(items: { name: string; path: string }[]) {
 
 export const HOME_FAQS: FaqItem[] = [
   {
-    question: "What is Vhois AI and how does it work?",
+    question: "What is a conversation intelligence platform?",
     answer:
-      "Vhois AI is an enterprise conversation intelligence platform that captures calls, virtual meetings, boardrooms, and in-person desk conversations, separates speakers using diarization-first AI, transcribes noisy Hinglish and Indian regional speech accurately, and generates automated QA scorecards, compliance alerts, and CRM action items.",
+      "A conversation intelligence platform uses AI to capture, speaker-attribute, and analyze 100% of spoken customer interactions across phone calls, virtual meetings, and physical rooms—helping enterprises uncover buying signals, audit call quality, prevent revenue leakage, and improve team execution.",
   },
   {
-    question: "Why is diarization-first speaker separation better than standard transcription?",
+    question: "What is AI-powered sales call analytics?",
     answer:
-      "Standard tools transcribe an entire call into one flat text block and guess who spoke afterward, which breaks whenever speakers interrupt or talk over each other. Vhois AI isolates acoustic voiceprints and splits speakers into parallel swimlanes before transcription, eliminating cross-speaker bleed.",
+      "AI-powered sales call analytics automatically evaluates every sales conversation to identify customer intent, pricing objections, competitor mentions, missed follow-ups, and coaching opportunities—giving revenue leaders objective scorecards instead of relying on incomplete CRM notes.",
   },
   {
-    question: "Does Vhois AI support Hinglish and Indian accents in noisy call centers?",
+    question: "How does AI call monitoring and automated call QA work?",
     answer:
-      "Yes. Vhois AI includes an acoustic noise shield that strips call-floor chatter, traffic noise, and line echo while preserving natural vocal tone across Hindi, English, code-switched Hinglish, and regional Indian languages.",
+      "AI call monitoring connects to your existing cloud telephony, dialers, or meeting stack and scores 100% of calls against your custom quality rubrics, compliance disclosures, and empathy benchmarks—replacing 1% to 2% manual call sampling with instant, timestamped audit intelligence.",
   },
   {
-    question: "Can Vhois AI capture both online meetings and offline physical rooms?",
+    question: "Can VhoisAI analyze Hindi, Hinglish, and regional Indian language conversations?",
     answer:
-      "Yes. Vhois AI unifies cloud telephony, dialers, Zoom, Microsoft Teams, Google Meet, physical conference rooms, and branch desks inside one single platform.",
+      "Yes. VhoisAI is purpose-built for real-world Indian and global enterprise speech, handling mid-sentence Hindi-English code-switching (Hinglish), Indian accents, regional languages, and overlapping speakers in noisy contact centers and physical rooms.",
+  },
+  {
+    question: "Who should use VhoisAI?",
+    answer:
+      "VhoisAI is built for B2B sales leaders, revenue operations teams, contact center QA managers, BFSI compliance and risk officers, and enterprise customer experience leaders who want full visibility across calls, virtual meetings, and in-person desks.",
   },
 ];

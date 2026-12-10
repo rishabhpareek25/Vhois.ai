@@ -5,6 +5,8 @@ import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { COMPANY } from "../data/company";
+import JsonLd from "../components/seo/JsonLd";
+import { buildBreadcrumbJsonLd } from "../lib/seoConfig";
 
 const architectureLayers = [
   {
@@ -29,12 +31,19 @@ const architectureLayers = [
 
 export default function Technology() {
   usePageMeta(
-    "Technology",
-    `${COMPANY.name} engineering, AWS-native speech pipelines built for reliability and scale.`
+    "Speech Intelligence & Diarization Technology | VhoisAI",
+    "Learn how VhoisAI delivers accurate speaker attribution, background noise resilience, and Hinglish code-switched conversation intelligence at enterprise scale.",
+    { exactTitle: true, canonicalPath: "/technology" }
   );
 
   return (
     <div className="min-h-screen pt-28 sm:pt-32 pb-20">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Technology", path: "/technology" },
+        ])}
+      />
       <div className="page-bleed">
         {/* Header */}
         <motion.div

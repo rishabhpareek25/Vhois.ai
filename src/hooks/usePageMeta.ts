@@ -7,6 +7,7 @@ export interface PageMetaOptions {
   ogType?: "website" | "article";
   image?: string;
   noindex?: boolean;
+  exactTitle?: boolean;
 }
 
 function setMetaTag(attr: "name" | "property", key: string, content: string) {
@@ -24,7 +25,12 @@ export function usePageMeta(title: string, description: string, options?: PageMe
   const canonicalUrl = canonicalFor(options?.canonicalPath ?? pathname);
   const ogType = options?.ogType ?? "website";
   const image = options?.image ?? OG_IMAGE_URL;
-  const fullTitle = title === "Home" ? "Vhois AI | Conversation Intelligence for Calls & Meetings" : `${title} | Vhois AI`;
+  const fullTitle =
+    options?.exactTitle
+      ? title
+      : title === "Home"
+        ? "VhoisAI | Enterprise Conversation Intelligence Platform"
+        : `${title} | VhoisAI`;
 
   useEffect(() => {
     document.title = fullTitle;

@@ -14,12 +14,14 @@ import Button from "../components/ui/Button";
 import PageHero from "../components/layout/PageHero";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { COMPANY } from "../data/company";
+import JsonLd from "../components/seo/JsonLd";
+import { buildBreadcrumbJsonLd } from "../lib/seoConfig";
 
 const STACK = [
   {
     icon: Cloud,
-    title: "AWS-native deployment",
-    description: "Amplify hosting, Lambda APIs, and DynamoDB, built for production from day one.",
+    title: "Enterprise cloud & private deployment",
+    description: "High-availability cloud and single-tenant deployment options built for enterprise scale and data residency.",
   },
   {
     icon: Mic,
@@ -47,12 +49,19 @@ const ROADMAP = [
 
 export default function Developers() {
   usePageMeta(
-    "Developers",
-    `${COMPANY.name} API and integration roadmap, conversation intelligence on AWS.`
+    "Conversation Intelligence API & Integrations | VhoisAI",
+    "Connect your dialers, cloud telephony, Zoom/Teams meetings, and CRMs to VhoisAI with production REST APIs, webhooks, and enterprise governance.",
+    { exactTitle: true, canonicalPath: "/developers" }
   );
 
   return (
     <div className="min-h-screen pt-28 sm:pt-32 pb-20">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Developers", path: "/developers" },
+        ])}
+      />
       <div className="page-bleed">
         <PageHero
           eyebrow="Developers"

@@ -1,16 +1,16 @@
 /** Single source of truth — align AWS Activate application with these values */
 export const COMPANY = {
-  name: "Vhois AI",
+  name: "VhoisAI",
   legalName: "Vhois AI",
-  domain: "vhoisai.in",
-  website: "https://vhoisai.in",
+  domain: "www.vhoisai.in",
+  website: "https://www.vhoisai.in/",
   email: "info@vhoisai.in",
-  tagline: "Conversation intelligence infrastructure",
+  tagline: "Enterprise Conversation Intelligence Platform",
   description:
-    "Vhois AI builds conversation intelligence infrastructure for real-world speech, making calls, meetings, and spoken workflows searchable, auditable, and actionable across Indian languages.",
+    "VhoisAI is an Enterprise Conversation Intelligence Platform that helps businesses analyze 100% of sales calls, monitor customer conversations, automate call quality assurance, and detect revenue leakage across English, Hindi, Hinglish, and regional Indian languages.",
   jurisdiction: "India",
   productSummary:
-    "Speech ingestion, transcription, speaker intelligence, and QA analytics for contact centers, meetings, and enterprise workflows. Deployed on AWS.",
+    "Enterprise conversation intelligence, sales call analytics, AI call monitoring, and 100% automated quality assurance across phone calls, virtual meetings, and physical rooms.",
 } as const;
 
 export const SOCIAL_LINKS = {

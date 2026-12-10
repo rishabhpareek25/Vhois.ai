@@ -4,22 +4,23 @@ import { COMPANY, SOCIAL_LINKS } from "../data/company";
 import VhoisBrandLogo from "./VhoisBrandLogo";
 
 const footerLinks = {
+  Solutions: [
+    { name: "Sales Call Analytics", path: "/sales-call-analytics" },
+    { name: "AI Call Monitoring", path: "/ai-call-monitoring" },
+    { name: "Indian Speech Analytics", path: "/indian-language-speech-analytics" },
+    { name: "Agent Intelligence", path: "/agent-intelligence" },
+  ],
   Product: [
     { name: "Platform", path: "/platform" },
     { name: "Use Cases", path: "/use-cases" },
-    { name: "Agent Intelligence", path: "/agent-intelligence" },
     { name: "Pricing", path: "/pricing" },
-  ],
-  Company: [
     { name: "About", path: "/about" },
-    // { name: "Team", path: "/team" },
-    { name: "Contact", path: "/contact" },
-    // { name: "Waitlist", path: "/waitlist" },
   ],
   Resources: [
     { name: "Blogs", path: "/blog" },
     { name: "Technology", path: "/technology" },
     { name: "Developers", path: "/developers" },
+    { name: "Contact", path: "/contact" },
   ],
   Legal: [
     { name: "Privacy", path: "/privacy" },
@@ -70,9 +71,9 @@ export default function Footer() {
           <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {Object.entries(footerLinks).map(([category, links]) => (
               <div key={category}>
-                <h3 className="font-mono text-[9px] uppercase tracking-widest mb-2.5 text-gray-500 font-bold">
+                <p className="font-mono text-[9px] uppercase tracking-widest mb-2.5 text-gray-500 font-bold">
                   {category}
-                </h3>
+                </p>
                 <ul className="space-y-1.5">
                   {links.map((link) => (
                     <li key={link.name}>

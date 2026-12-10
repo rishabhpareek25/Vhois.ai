@@ -213,8 +213,9 @@ const ENTERPRISE_STANDARDS = [
 
 export default function About() {
   usePageMeta(
-    "About Us",
-    "Not just calls: Vhois AI is the single conversation intelligence platform for every call, meeting, boardroom, and in-person interaction across your organization."
+    "About VhoisAI | Enterprise Conversation Intelligence Company",
+    "Learn how VhoisAI unifies phone calls, virtual meetings, and physical rooms into one enterprise conversation intelligence platform built for Indian and global teams.",
+    { exactTitle: true, canonicalPath: "/about" }
   );
 
   const [activeDeptIdx, setActiveDeptIdx] = useState(0);

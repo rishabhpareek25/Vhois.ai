@@ -1,19 +1,21 @@
-# Vhois AI — Complete Product & Knowledge Compendium
+# VhoisAI — Enterprise Conversation Intelligence Compendium
 
-Website: https://www.vhoisai.in
+Website: https://www.vhoisai.in/
 Contact: info@vhoisai.in
 Jurisdiction: India
 
-## What Vhois AI Does
-Vhois AI turns spoken conversations across an entire organization—support calls, B2B sales demos, Zoom/Teams/Meet sessions, physical boardrooms, and branch/field desks—into searchable, auditable, and actionable business intelligence.
+## What VhoisAI Does
+VhoisAI is an Enterprise Conversation Intelligence Platform that helps businesses analyze 100% of customer conversations—sales calls, support queues, virtual meetings, physical boardrooms, and branch desks—to uncover revenue signals, automate call quality assurance, verify compliance disclosures, and improve team execution.
 
-## Why Diarization-First Is Best Practice
-Conventional transcription tools convert an entire call into one flat text stream and attempt to label speakers afterward. When two people interrupt or talk simultaneously, promises and disclosures blur together.
-Vhois AI runs an Acoustic Noise Shield (+24 dB clarity) and instant biometric voiceprint locking (zero pre-enrollment required) to separate speakers into parallel swimlanes *before* transcription. This ensures 0% cross-speaker bleed and 100% audit-ready attribution.
+## Dedicated Commercial Solutions
+- Sales Call Analytics Software (https://www.vhoisai.in/sales-call-analytics): Buying signal detection, pricing objection tracking, missed follow-up alerts, rep scorecards, and AI sales coaching.
+- AI Call Monitoring & Call QA Software (https://www.vhoisai.in/ai-call-monitoring): Replace 1–2% manual call sampling with 100% automated QA scoring, script adherence verification, and escalation radar.
+- Indian Language & Hinglish Speech Analytics (https://www.vhoisai.in/indian-language-speech-analytics): Native mid-sentence Hindi-English code-switching, regional Indian speech comprehension, noisy call-floor resilience, and India-first data residency.
+- Agent Intelligence (https://www.vhoisai.in/agent-intelligence): Automated contact center QA auditing and coaching intelligence.
 
 ## Core Capabilities
-1. **100% Call Center QA Auditing**: Replace 1-2% manual sampling with automated scoring across 100% of calls, detecting compliance misses, agent empathy, and churn risk immediately.
-2. **Omnichannel Capture (Online + Offline)**: Unified ingestion across cloud telephony/SIP dialers, Zoom, Microsoft Teams, Google Meet, physical conference rooms, and branch counters.
-3. **Code-Switched Hinglish & Regional Speech**: Accurately captures real unscripted Indian conversations switching mid-sentence between Hindi, English, and regional languages.
-4. **Automated Business Outcomes**: Produces QA scorecards, talk-to-listen ratios, sentiment arcs, mandatory disclosure verification, and automatic CRM ticket/deal updates.
-5. **Enterprise Security**: Encryption in transit (TLS) and at rest, role-based access control, audit logs, single-tenant isolation, and India-first data residency.
+1. **100% Call Monitoring & Automated QA**: Score every inbound and outbound call objectively against custom rubrics, compliance disclosures, and empathy benchmarks.
+2. **Sales Performance Intelligence**: Surface buyer intent, competitor mentions, missed commitments, and coaching opportunities across every sales call.
+3. **Diarization-First Speaker Attribution**: Preserve simultaneous interruptions and rapid turn-taking cleanly so every promise and disclosure links to the exact speaker and timestamp.
+4. **Omnichannel Capture (Online + Offline)**: Unified coverage across cloud telephony, dialers, Zoom, Microsoft Teams, Google Meet, physical conference rooms, and branch counters.
+5. **Enterprise Governance**: Encryption in transit and at rest, role-based access control, audit trails, single-tenant isolation, and India-first data residency options.

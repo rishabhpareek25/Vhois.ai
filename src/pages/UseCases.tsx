@@ -6,6 +6,8 @@ import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
 import { COMPANY } from "../data/company";
 import { usePageMeta } from "../hooks/usePageMeta";
+import JsonLd from "../components/seo/JsonLd";
+import { buildBreadcrumbJsonLd } from "../lib/seoConfig";
 
 const useCases = [
   {
@@ -68,14 +70,21 @@ const useCases = [
 export default function UseCases() {
   const [activeTab, setActiveTab] = useState("callcenter");
   usePageMeta(
-    "Use Cases",
-    `How ${COMPANY.name} applies conversation intelligence to calls, meetings, governance, and enterprise workflows.`
+    "Conversation Intelligence Use Cases & Industries | VhoisAI",
+    "See how B2B sales teams, contact centers, BFSI compliance desks, and field operations use VhoisAI for 100% call monitoring, QA, and revenue intelligence.",
+    { exactTitle: true, canonicalPath: "/use-cases" }
   );
 
   const activeCase = useCases.find((uc) => uc.id === activeTab);
 
   return (
     <div className="min-h-screen pt-20 sm:pt-24 pb-12 bg-gray-50">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Use Cases", path: "/use-cases" },
+        ])}
+      />
       <div className="page-bleed">
         {/* Header */}
         <motion.div

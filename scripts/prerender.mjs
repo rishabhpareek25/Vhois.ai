@@ -12,95 +12,119 @@ const OG_IMAGE = `${SITE_URL}/og-card.png`;
 const STATIC_ROUTES = [
   {
     path: "/",
-    title: "Vhois AI | Conversation Intelligence for Calls & Meetings",
+    title: "VhoisAI | Enterprise Conversation Intelligence Platform",
     description:
-      "Vhois AI turns calls, virtual meetings, and physical rooms into searchable, auditable intelligence. 100% call QA and diarization-first Hinglish speech intelligence.",
+      "VhoisAI helps businesses analyze 100% of sales calls, monitor customer conversations, identify missed revenue opportunities, and automate call QA with AI.",
     priority: "1.0",
     changefreq: "weekly",
   },
   {
-    path: "/about",
-    title: "About Us | Vhois AI",
+    path: "/sales-call-analytics",
+    title: "Sales Call Analytics Software & Revenue Intelligence | VhoisAI",
     description:
-      "Not just calls: Vhois AI is the single conversation intelligence platform for every call, meeting, boardroom, and in-person interaction across your organization.",
+      "Analyze 100% of sales calls with AI. VhoisAI sales call analytics detects buying signals, pricing objections, missed follow-ups, and rep coaching moments.",
+    priority: "0.95",
+    changefreq: "weekly",
+  },
+  {
+    path: "/ai-call-monitoring",
+    title: "AI Call Monitoring & Automated Call QA Software | VhoisAI",
+    description:
+      "Replace 2% manual sampling with 100% AI call monitoring and automated call quality assurance software. Score every agent call, flag compliance breaches, and cut escalations.",
+    priority: "0.95",
+    changefreq: "weekly",
+  },
+  {
+    path: "/indian-language-speech-analytics",
+    title: "Indian Language & Hinglish Speech Analytics Software | VhoisAI",
+    description:
+      "Purpose-built Indian language speech analytics and Hinglish conversation intelligence. Handle mid-sentence code-switching, noisy call floors, and BFSI compliance cleanly.",
+    priority: "0.95",
+    changefreq: "weekly",
+  },
+  {
+    path: "/about",
+    title: "About VhoisAI | Enterprise Conversation Intelligence Company",
+    description:
+      "Learn how VhoisAI unifies phone calls, virtual meetings, and physical rooms into one enterprise conversation intelligence platform built for Indian and global teams.",
     priority: "0.9",
     changefreq: "monthly",
   },
   {
     path: "/pricing",
-    title: "Pricing | Vhois AI",
+    title: "Pricing | Enterprise Conversation Intelligence Plans | VhoisAI",
     description:
-      "Enterprise plans for Vhois AI conversation intelligence. Contact us for tailored pricing.",
+      "Transparent enterprise pricing for VhoisAI sales call analytics, 100% automated call QA, and omnichannel conversation intelligence tailored to your volume and languages.",
     priority: "0.9",
     changefreq: "monthly",
   },
   {
     path: "/contact",
-    title: "Contact | Vhois AI",
+    title: "Book a Demo & Contact Enterprise Sales | VhoisAI",
     description:
-      "Talk to Vhois AI about call intelligence, meeting intelligence, product demos, integrations, and partnerships.",
+      "Schedule a live demo of VhoisAI on your own sales or support recordings. Talk to our enterprise team about AI call monitoring, QA automation, and integrations.",
     priority: "0.9",
     changefreq: "monthly",
   },
   {
     path: "/agent-intelligence",
-    title: "Agent Intelligence | Vhois AI",
+    title: "Agent Intelligence & Automated Call QA Software | VhoisAI",
     description:
-      "100% automated call center QA auditing, compliance verification, and agent coaching for Indian contact centers.",
-    priority: "0.8",
+      "Audit 100% of contact center calls automatically. VhoisAI Agent Intelligence detects revenue leaks, script violations, compliance risks, and coaching moments.",
+    priority: "0.9",
     changefreq: "weekly",
   },
   {
     path: "/platform",
-    title: "Platform | Vhois AI",
+    title: "Conversation Intelligence Platform & Capabilities | VhoisAI",
     description:
-      "Omnichannel speech ingestion, diarization-first separation, multilingual ASR, and enterprise integrations.",
-    priority: "0.8",
+      "Explore the VhoisAI platform: omnichannel speech capture, diarization-first speaker attribution, sales call analytics, and 100% automated call QA.",
+    priority: "0.85",
     changefreq: "monthly",
   },
   {
     path: "/use-cases",
-    title: "Use Cases | Vhois AI",
+    title: "Conversation Intelligence Use Cases & Industries | VhoisAI",
     description:
-      "Conversation intelligence for contact centers, BFSI, B2B sales, enterprise meetings, and legal workflows.",
-    priority: "0.8",
+      "See how B2B sales teams, contact centers, BFSI compliance desks, and field operations use VhoisAI for 100% call monitoring, QA, and revenue intelligence.",
+    priority: "0.85",
     changefreq: "monthly",
   },
   {
     path: "/technology",
-    title: "Technology | Vhois AI",
+    title: "Speech Intelligence & Diarization Technology | VhoisAI",
     description:
-      "Acoustic noise shielding, biometric speaker separation, and Hinglish code-switched intelligence.",
-    priority: "0.7",
+      "Learn how VhoisAI delivers accurate speaker attribution, background noise resilience, and Hinglish code-switched conversation intelligence at enterprise scale.",
+    priority: "0.75",
     changefreq: "monthly",
   },
   {
     path: "/developers",
-    title: "Developers | Vhois AI",
+    title: "Conversation Intelligence API & Integrations | VhoisAI",
     description:
-      "Vhois AI API and integration platform for calls, meetings, and enterprise speech workflows.",
-    priority: "0.7",
+      "Connect your dialers, cloud telephony, Zoom/Teams meetings, and CRMs to VhoisAI with production REST APIs, webhooks, and enterprise governance.",
+    priority: "0.75",
     changefreq: "monthly",
   },
   {
     path: "/blog",
-    title: "Insights & Blog | Vhois AI",
+    title: "Conversation Intelligence & Sales Analytics Blog | VhoisAI",
     description:
-      "Research, architecture guides, and benchmarks on speaker diarization, Hinglish speech intelligence, and 100% contact center QA.",
+      "Enterprise playbooks, buyer guides, and compliance checklists on conversation intelligence, sales call analytics, AI call QA, DPDP compliance, and Hinglish speech AI.",
     priority: "0.9",
     changefreq: "weekly",
   },
   {
     path: "/privacy",
-    title: "Privacy Policy | Vhois AI",
-    description: "Privacy Policy for Vhois AI conversation intelligence services.",
+    title: "Privacy Policy | VhoisAI",
+    description: "Privacy Policy for VhoisAI enterprise conversation intelligence services.",
     priority: "0.5",
     changefreq: "yearly",
   },
   {
     path: "/terms",
-    title: "Terms of Service | Vhois AI",
-    description: "Terms of Service for Vhois AI conversation intelligence services.",
+    title: "Terms of Service | VhoisAI",
+    description: "Terms of Service for VhoisAI enterprise conversation intelligence services.",
     priority: "0.5",
     changefreq: "yearly",
   },

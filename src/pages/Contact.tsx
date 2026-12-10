@@ -61,8 +61,9 @@ const inputClass =
 
 export default function Contact() {
   usePageMeta(
-    "Contact",
-    "Talk to Vhois AI about call intelligence, meeting intelligence, product demos, integrations, and partnerships."
+    "Book a Demo & Contact Enterprise Sales | VhoisAI",
+    "Schedule a live demo of VhoisAI on your own sales or support recordings. Talk to our enterprise team about AI call monitoring, QA automation, and integrations.",
+    { exactTitle: true, canonicalPath: "/contact" }
   );
 
   const [activeTopic, setActiveTopic] = useState<string>("demo");

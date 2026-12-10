@@ -14,6 +14,8 @@ import {
 import Button from "../components/ui/Button";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { COMPANY } from "../data/company";
+import JsonLd from "../components/seo/JsonLd";
+import { buildBreadcrumbJsonLd } from "../lib/seoConfig";
 
 const products = [
   {
@@ -37,22 +39,29 @@ const products = [
 ];
 
 const capabilities = [
-  { icon: Globe, value: "Indian", label: "Languages & accents" },
-  { icon: Smartphone, value: "Omnichannel", label: "Cloud & edge ingestion" },
-  { icon: Cpu, value: "AWS", label: "Cloud-native stack" },
+  { icon: Globe, value: "Multilingual", label: "Indian & global accents" },
+  { icon: Smartphone, value: "Omnichannel", label: "Online & physical rooms" },
+  { icon: Cpu, value: "Enterprise", label: "Single-tenant & cloud-ready" },
   { icon: Shield, value: "Secure", label: "Encryption & access control" },
 ];
 
-const integrations = ["AWS", "REST API", "Webhooks", "CRM (roadmap)", "Dialer (roadmap)"];
+const integrations = ["Cloud Telephony", "REST API", "Webhooks", "CRM Sync", "Virtual Meetings"];
 
 export default function Platform() {
   usePageMeta(
-    "Platform",
-    `${COMPANY.name} platform, speech ingestion, transcription, and conversation intelligence for enterprise workflows.`
+    "Conversation Intelligence Platform & Capabilities | VhoisAI",
+    "Explore the VhoisAI platform: omnichannel speech capture, diarization-first speaker attribution, sales call analytics, and 100% automated call QA.",
+    { exactTitle: true, canonicalPath: "/platform" }
   );
 
   return (
     <div className="min-h-screen pt-28 sm:pt-32 pb-20 bg-gray-50">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Platform", path: "/platform" },
+        ])}
+      />
       <div className="page-bleed">
         <motion.header
           initial={{ opacity: 0, y: 20 }}

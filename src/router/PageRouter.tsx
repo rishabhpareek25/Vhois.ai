@@ -11,6 +11,9 @@ import UseCases from "../pages/UseCases";
 import Technology from "../pages/Technology";
 import Developers from "../pages/Developers";
 import AgentIntelligence from "../pages/AgentIntelligence";
+import SalesCallAnalytics from "../pages/SalesCallAnalytics";
+import AiCallMonitoring from "../pages/AiCallMonitoring";
+import IndianLanguageSpeechAnalytics from "../pages/IndianLanguageSpeechAnalytics";
 import Privacy from "../pages/Privacy";
 import Terms from "../pages/Terms";
 import NotFound from "../pages/NotFound";
@@ -62,6 +65,12 @@ export default function PageRouter() {
       return <About />;
     case "/agent-intelligence":
       return <AgentIntelligence />;
+    case "/sales-call-analytics":
+      return <SalesCallAnalytics />;
+    case "/ai-call-monitoring":
+      return <AiCallMonitoring />;
+    case "/indian-language-speech-analytics":
+      return <IndianLanguageSpeechAnalytics />;
     case "/privacy":
       return <Privacy />;
     case "/terms":
