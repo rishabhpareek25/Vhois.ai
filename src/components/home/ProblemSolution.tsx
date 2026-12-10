@@ -691,13 +691,13 @@ export function HowItWorksStrip() {
       </div>
 
       <div className="page-bleed relative z-10">
-        <div className="text-center mb-6">
+        <div className="text-center mb-3.5">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-primary-500">
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.25em] text-primary-500">
               The Intelligence Pipeline
             </p>
           </motion.div>
@@ -714,7 +714,7 @@ export function HowItWorksStrip() {
           </div>
 
           {/* Horizontal Desktop Track */}
-          <div className="hidden lg:block absolute top-[4rem] left-[10%] right-[10%] h-[2px] bg-gray-100 z-0">
+          <div className="hidden lg:block absolute top-[2.75rem] left-[10%] right-[10%] h-[2px] bg-gray-100 z-0">
             <motion.div
               className="absolute top-0 left-0 h-full w-[40%] bg-gradient-to-r from-transparent via-primary-500 to-transparent"
               animate={{ left: ["-40%", "100%"] }}
@@ -743,8 +743,8 @@ export function HowItWorksStrip() {
                   transition={{ delay: i * 0.1, duration: 0.6, type: "spring" }}
                   className="relative flex flex-row lg:flex-col items-center lg:items-center text-left lg:text-center group gap-5 lg:gap-0"
                 >
-                  <div className="relative lg:mb-4 w-20 h-20 lg:w-28 lg:h-28 flex items-center justify-center shrink-0">
-                    <div className="absolute inset-0 bg-primary-400/20 rounded-full blur-[15px] lg:blur-[25px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                  <div className="relative lg:mb-2.5 w-20 h-20 lg:w-[88px] lg:h-[88px] flex items-center justify-center shrink-0">
+                    <div className="absolute inset-0 bg-primary-400/20 rounded-full blur-[15px] lg:blur-[20px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
                     <motion.div
                       className={`absolute inset-0 rounded-full border-[1.5px] border-dashed ${item.color.ring1} group-hover:border-primary-400 transition-colors duration-500`}
@@ -753,33 +753,33 @@ export function HowItWorksStrip() {
                     />
 
                     <motion.div
-                      className={`absolute inset-1.5 lg:inset-2 rounded-full border border-solid ${item.color.ring2} group-hover:border-primary-200 transition-colors duration-500`}
+                      className={`absolute inset-1.5 rounded-full border border-solid ${item.color.ring2} group-hover:border-primary-200 transition-colors duration-500`}
                       animate={{ rotate: -360 }}
                       transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
                     />
 
                     <div
-                      className={`relative w-14 h-14 lg:w-20 lg:h-20 rounded-full ${item.color.core} shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_0_40px_rgba(79,70,229,0.2)] transition-all duration-500 z-10 overflow-hidden`}
+                      className={`relative w-14 h-14 lg:w-16 lg:h-16 rounded-full ${item.color.core} shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_0_40px_rgba(79,70,229,0.2)] transition-all duration-500 z-10 overflow-hidden`}
                     >
                       <Icon
-                        className={`w-5 h-5 lg:w-7 lg:h-7 ${item.color.icon} group-hover:scale-110 transition-transform duration-500 relative z-10`}
+                        className={`w-5 h-5 lg:w-6 lg:h-6 ${item.color.icon} group-hover:scale-110 transition-transform duration-500 relative z-10`}
                       />
                     </div>
 
                     <div
-                      className={`absolute -top-1 -right-1 lg:-top-2 lg:-right-2 w-6 h-6 lg:w-8 lg:h-8 rounded-full ${item.color.badge} border-2 lg:border-[3px] border-white flex items-center justify-center shadow-md group-hover:scale-110 transition-all duration-500 z-20`}
+                      className={`absolute -top-1 -right-1 w-6 h-6 lg:w-7 lg:h-7 rounded-full ${item.color.badge} border-2 border-white flex items-center justify-center shadow-md group-hover:scale-110 transition-all duration-500 z-20`}
                     >
-                      <span className="font-display font-bold text-[9px] lg:text-xs text-white">
+                      <span className="font-display font-bold text-[9px] lg:text-[11px] text-white">
                         {item.step}
                       </span>
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="font-display font-bold text-lg lg:text-xl text-gray-900 mb-1 lg:mb-2 group-hover:text-primary-600 transition-colors duration-300">
+                    <h3 className="font-display font-bold text-base lg:text-[17px] text-gray-900 mb-0.5 lg:mb-1 group-hover:text-primary-600 transition-colors duration-300">
                       {item.title}
                     </h3>
-                    <p className="text-gray-500 text-xs lg:text-sm leading-relaxed font-medium max-w-[200px] lg:mx-auto">
+                    <p className="text-gray-500 text-xs lg:text-[13px] leading-snug font-medium max-w-[200px] lg:mx-auto">
                       {item.desc}
                     </p>
                   </div>
