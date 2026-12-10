@@ -12,7 +12,7 @@ interface ButtonProps {
   onClick?: () => void;
   disabled?: boolean;
   loading?: boolean;
-  /** Use inside <Link> — renders span instead of button to avoid invalid HTML */
+  /** Use inside <Link> | renders span instead of button to avoid invalid HTML */
   asSpan?: boolean;
 }
 

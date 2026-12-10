@@ -1,4 +1,4 @@
-/** Homepage copy aligned with Vhois AI Enterprise Brochure — plain English for Indian market */
+/** Homepage copy aligned with Vhois AI Enterprise Brochure | plain English for Indian market */
 
 export const HERO = {
   headline: "Turn every call into clear business insight",

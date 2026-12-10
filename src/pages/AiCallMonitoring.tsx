@@ -13,7 +13,7 @@ const CONFIG: SolutionPageConfig = {
   h1Lead: "AI Call Monitoring that audits",
   h1Highlight: "100% of every call.",
   heroSummary:
-    "Manual quality teams can only review 1% to 2% of customer calls—leaving 98% of risk, churn, and coaching opportunities invisible. VhoisAI connects to your existing telephony stack to monitor every inbound, outbound, support, and collections call automatically.",
+    "Manual quality teams can only review 1% to 2% of customer calls, leaving 98% of risk, churn, and coaching opportunities invisible. VhoisAI connects to your existing telephony stack to monitor every inbound, outbound, support, and collections call automatically.",
   heroSignals: [
     "100% Automated Call QA",
     "Real-Time Compliance Alerts",
@@ -35,7 +35,7 @@ const CONFIG: SolutionPageConfig = {
       num: "01",
       title: "100% Automated QA Scorecards",
       description:
-        "Evaluate every call automatically against your custom rubrics—greeting, verification, empathy, script adherence, and resolution.",
+        "Evaluate every call automatically against your custom rubrics, greeting, verification, empathy, script adherence, and resolution.",
     },
     {
       num: "02",

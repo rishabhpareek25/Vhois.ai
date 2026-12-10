@@ -65,7 +65,7 @@ const TRACKS: ComparisonTrack[] = [
     tabLabel: "vs. Manual Call QA",
     heading: "AI Call Monitoring vs. Manual 2% Call Quality Assurance",
     summary:
-      "Human QA analysts do high-value coaching—not repetitive listening. Automating first-pass scoring across 100% of calls lets supervisors spend their time fixing root causes instead of hunting through random recordings.",
+      "Human QA analysts do high-value coaching, not repetitive listening. Automating first-pass scoring across 100% of calls lets supervisors spend their time fixing root causes instead of hunting through random recordings.",
     otherLabel: "Manual Call Sampling (1%–2%)",
     rows: [
       {
@@ -126,7 +126,7 @@ const TRACKS: ComparisonTrack[] = [
     whenOtherFits:
       "Individual creators or students transcribing a clean podcast or solo voice memo.",
     whenVhoisFits:
-      "Enterprise sales, support, and compliance leaders who need verifiable business outcomes—not just raw transcripts.",
+      "Enterprise sales, support, and compliance leaders who need verifiable business outcomes, not just raw transcripts.",
   },
   {
     id: "western_bots",
@@ -168,12 +168,12 @@ const FAQS: FaqItem[] = [
   {
     question: "What is the main difference between call recording and conversation intelligence?",
     answer:
-      "Call recording only saves raw audio files. Conversation intelligence automatically analyzes 100% of those calls—separating speakers, detecting buying signals, scoring QA rubrics, flagging missed compliance disclosures, and surfacing coaching insights.",
+      "Call recording only saves raw audio files. Conversation intelligence automatically analyzes 100% of those calls, separating speakers, detecting buying signals, scoring QA rubrics, flagging missed compliance disclosures, and surfacing coaching insights.",
   },
   {
     question: "How should an enterprise choose an AI call monitoring platform in 2026?",
     answer:
-      "Always test shortlisted platforms on 10 real, noisy recordings from your own floor—including natural Hinglish code-switching and rapid interruptions—and verify speaker attribution accuracy, QA rubric flexibility, and India data residency options.",
+      "Always test shortlisted platforms on 10 real, noisy recordings from your own floor, including natural Hinglish code-switching and rapid interruptions, and verify speaker attribution accuracy, QA rubric flexibility, and India data residency options.",
   },
 ];
 
@@ -221,7 +221,7 @@ export default function Compare() {
             <span className="text-gradient">conversation categories.</span>
           </h1>
           <p className="mt-4 text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">
-            Honest, side-by-side comparisons to help RevOps, QA, and Compliance leaders decide when basic tools are enough—and when an Enterprise Conversation Intelligence Platform pays for itself.
+            Honest, side-by-side comparisons to help RevOps, QA, and Compliance leaders decide when basic tools are enough, and when an Enterprise Conversation Intelligence Platform pays for itself.
           </p>
 
           {/* Interactive Track Tabs */}

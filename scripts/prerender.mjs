@@ -134,7 +134,7 @@ const STATIC_ROUTES = [
     path: "/tools/sales-call-scorecard",
     title: "Free Sales Call Audit Scorecard & Call QA Template Builder | VhoisAI",
     description:
-      "Grade sales, support, BFSI, or collections calls interactively and download a weighted CSV QA scorecard template for Excel or Google Sheets—free, no signup.",
+      "Grade sales, support, BFSI, or collections calls interactively and download a weighted CSV QA scorecard template for Excel or Google Sheets, free, no signup.",
     priority: "0.9",
     changefreq: "monthly",
   },

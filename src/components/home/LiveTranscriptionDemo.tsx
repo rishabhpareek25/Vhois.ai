@@ -283,7 +283,7 @@ export default function LiveTranscriptionDemo() {
                           </div>
                           <p className="text-xs font-medium text-gray-800 mb-0.5">Tap start to capture live audio</p>
                           <p className="text-[11px] text-gray-500 max-w-xs leading-snug">
-                            Pipeline warm-up takes ~5–15s, then speak — each speaker gets a lane.
+                            Pipeline warm-up takes ~5–15s, then speak, each speaker gets a lane.
                           </p>
                           {!isConfigured && (
                             <p className="mt-2 text-[10px] font-mono text-amber-700 bg-amber-50 border border-amber-100 rounded px-2 py-1">

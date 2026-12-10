@@ -91,7 +91,7 @@ const CONFIG: SolutionPageConfig = {
   ],
   comparisonHeading: "Global English-only tools vs. VhoisAI Indian language speech analytics",
   comparisonSubheading:
-    "Benchmark on real noisy Hinglish recordings—not pre-recorded Western English demos.",
+    "Benchmark on real noisy Hinglish recordings, not pre-recorded Western English demos.",
   legacyColumnLabel: "Western-First Speech Tools",
   vhoisColumnLabel: "VhoisAI Multilingual Platform",
   comparisonRows: [

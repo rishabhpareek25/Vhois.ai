@@ -201,7 +201,7 @@ export default function OmnichannelCapture() {
       </div>
 
       <div className="page-bleed relative z-10 max-w-6xl mx-auto">
-        {/* Compact Crisp Header — Designed to Fit Entire Section in 1 Window */}
+        {/* Compact Crisp Header | Designed to Fit Entire Section in 1 Window */}
         <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-primary-200/80 shadow-sm text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700 mb-3">
             <Users className="w-3.5 h-3.5 text-primary-600" />

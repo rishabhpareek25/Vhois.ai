@@ -40,7 +40,7 @@ const SECURITY_PILLARS = [
     icon: Globe,
     title: "India-First Data Residency",
     description:
-      "Built for Indian regulated enterprises and global GCCs—supporting in-country India data residency aligned with statutory BFSI and corporate governance mandates.",
+      "Built for Indian regulated enterprises and global GCCs, supporting in-country India data residency aligned with statutory BFSI and corporate governance mandates.",
   },
   {
     icon: UserCheck,

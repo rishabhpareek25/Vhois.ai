@@ -228,7 +228,7 @@ const FAQS: FaqItem[] = [
 export default function SalesCallScorecard() {
   usePageMeta(
     "Free Sales Call Audit Scorecard & Call QA Template Builder | VhoisAI",
-    "Grade sales, support, BFSI, or collections calls interactively and download a weighted CSV QA scorecard template for Excel or Google Sheets—free, no signup.",
+    "Grade sales, support, BFSI, or collections calls interactively and download a weighted CSV QA scorecard template for Excel or Google Sheets, free, no signup.",
     { exactTitle: true, canonicalPath: "/tools/sales-call-scorecard" }
   );
 
@@ -287,7 +287,7 @@ export default function SalesCallScorecard() {
 
   const handleCopyCoaching = () => {
     const lines = [
-      `Call Audit Scorecard — ${activePreset.name}${repName ? ` (${repName})` : ""}`,
+      `Call Audit Scorecard, ${activePreset.name}${repName ? ` (${repName})` : ""}`,
       `Overall Score: ${summary.pct}/100 (${summary.grade})`,
       "",
       ...activePreset.criteria.map((c) => `- [${getScore(c.id)}/5] ${c.category}: ${c.label}`),

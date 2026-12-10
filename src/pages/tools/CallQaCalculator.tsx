@@ -38,7 +38,7 @@ const FAQS: FaqItem[] = [
   {
     question: "How does moving to 100% AI call QA improve ROI?",
     answer:
-      "Automated AI call monitoring scores 100% of inbound and outbound calls across English, Hindi, Hinglish, and regional languages—freeing QA leaders from routine listening so they can focus on high-risk compliance escalations and targeted agent coaching.",
+      "Automated AI call monitoring scores 100% of inbound and outbound calls across English, Hindi, Hinglish, and regional languages, freeing QA leaders from routine listening so they can focus on high-risk compliance escalations and targeted agent coaching.",
   },
 ];
 

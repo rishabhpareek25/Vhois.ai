@@ -44,7 +44,7 @@ export function useWaitlistAudio() {
       osc.start(now);
       osc.stop(now + p.duration + 0.05);
     } catch {
-      // Audio optional — silent fail
+      // Audio optional | silent fail
     }
   }, []);
 

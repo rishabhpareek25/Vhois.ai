@@ -1,4 +1,4 @@
-/** Single source of truth — align AWS Activate application with these values */
+/** Single source of truth | align AWS Activate application with these values */
 export const COMPANY = {
   name: "VhoisAI",
   legalName: "Vhois AI",

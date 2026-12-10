@@ -102,7 +102,7 @@ export default function HomeVerticals() {
                     </span>
                   </div>
 
-                  {/* Title & Hook — Single semantic H3 (no duplicate mobile/desktop headings) */}
+                  {/* Title & Hook | Single semantic H3 (no duplicate mobile/desktop headings) */}
                   <div className="lg:col-span-4">
                     <div className="flex items-center gap-3 mb-2">
                       <span className={`text-xl font-display font-bold ${iconColor} lg:hidden`}>

@@ -13,7 +13,7 @@ const CONFIG: SolutionPageConfig = {
   h1Lead: "AI Sales Call Analytics that uncovers",
   h1Highlight: "every revenue signal.",
   heroSummary:
-    "Stop forecasting from incomplete CRM notes. VhoisAI analyzes 100% of your sales calls, discovery meetings, and in-person negotiations across English, Hindi, and Hinglish—revealing buying intent, pricing objections, missed follow-ups, and winning rep behaviors automatically.",
+    "Stop forecasting from incomplete CRM notes. VhoisAI analyzes 100% of your sales calls, discovery meetings, and in-person negotiations across English, Hindi, and Hinglish, revealing buying intent, pricing objections, missed follow-ups, and winning rep behaviors automatically.",
   heroSignals: [
     "100% Sales Call Coverage",
     "Buying Signal & Objection Tracking",
@@ -65,7 +65,7 @@ const CONFIG: SolutionPageConfig = {
       num: "06",
       title: "Zero-Touch CRM Summaries",
       description:
-        "Generate structured call recaps, stakeholder context, and next actions so reps spend their hours selling—not typing notes.",
+        "Generate structured call recaps, stakeholder context, and next actions so reps spend their hours selling, not typing notes.",
     },
   ],
   stepsHeading: "How VhoisAI turns raw sales calls into predictable revenue execution",
@@ -120,12 +120,12 @@ const CONFIG: SolutionPageConfig = {
     {
       question: "What is sales call analytics software?",
       answer:
-        "Sales call analytics software uses conversation intelligence AI to automatically record, speaker-attribute, and evaluate 100% of sales calls—surfacing buying intent, pricing objections, competitor mentions, rep talk ratios, and coaching insights.",
+        "Sales call analytics software uses conversation intelligence AI to automatically record, speaker-attribute, and evaluate 100% of sales calls, surfacing buying intent, pricing objections, competitor mentions, rep talk ratios, and coaching insights.",
     },
     {
       question: "How is VhoisAI different from Western tools like Gong for Indian sales teams?",
       answer:
-        "Western tools are built primarily for clean US English Zoom calls. VhoisAI is engineered for Indian and APAC B2B reality—handling natural Hinglish code-switching, telephony dialers, noisy sales floors, and offline executive meetings alongside virtual calls.",
+        "Western tools are built primarily for clean US English Zoom calls. VhoisAI is engineered for Indian and APAC B2B reality, handling natural Hinglish code-switching, telephony dialers, noisy sales floors, and offline executive meetings alongside virtual calls.",
     },
     {
       question: "Can VhoisAI detect missed follow-ups and deal risks automatically?",

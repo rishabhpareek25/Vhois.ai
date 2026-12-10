@@ -146,17 +146,17 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: "What is a conversation intelligence platform?",
     answer:
-      "A conversation intelligence platform uses AI to capture, speaker-attribute, and analyze 100% of spoken customer interactions across phone calls, virtual meetings, and physical rooms—helping enterprises uncover buying signals, audit call quality, prevent revenue leakage, and improve team execution.",
+      "A conversation intelligence platform uses AI to capture, speaker-attribute, and analyze 100% of spoken customer interactions across phone calls, virtual meetings, and physical rooms, helping enterprises uncover buying signals, audit call quality, prevent revenue leakage, and improve team execution.",
   },
   {
     question: "What is AI-powered sales call analytics?",
     answer:
-      "AI-powered sales call analytics automatically evaluates every sales conversation to identify customer intent, pricing objections, competitor mentions, missed follow-ups, and coaching opportunities—giving revenue leaders objective scorecards instead of relying on incomplete CRM notes.",
+      "AI-powered sales call analytics automatically evaluates every sales conversation to identify customer intent, pricing objections, competitor mentions, missed follow-ups, and coaching opportunities, giving revenue leaders objective scorecards instead of relying on incomplete CRM notes.",
   },
   {
     question: "How does AI call monitoring and automated call QA work?",
     answer:
-      "AI call monitoring connects to your existing cloud telephony, dialers, or meeting stack and scores 100% of calls against your custom quality rubrics, compliance disclosures, and empathy benchmarks—replacing 1% to 2% manual call sampling with instant, timestamped audit intelligence.",
+      "AI call monitoring connects to your existing cloud telephony, dialers, or meeting stack and scores 100% of calls against your custom quality rubrics, compliance disclosures, and empathy benchmarks, replacing 1% to 2% manual call sampling with instant, timestamped audit intelligence.",
   },
   {
     question: "Can VhoisAI analyze Hindi, Hinglish, and regional Indian language conversations?",

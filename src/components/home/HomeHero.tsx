@@ -39,7 +39,7 @@ export default function HomeHero() {
 
         {/* First-100-Words High-Intent Positioning Copy */}
         <p className="mt-4 text-lg sm:text-xl text-gray-500 max-w-3xl mx-auto leading-relaxed">
-          <strong>VhoisAI</strong> helps enterprises analyze <strong>100% of customer conversations</strong>—across phone calls, virtual meetings, and physical rooms—to power{" "}
+          <strong>VhoisAI</strong> helps enterprises analyze <strong>100% of customer conversations</strong>, across phone calls, virtual meetings, and physical rooms, to power{" "}
           <Link to="/sales-call-analytics" className="text-gray-800 font-semibold hover:text-primary-600 transition-colors">
             sales call analytics
           </Link>

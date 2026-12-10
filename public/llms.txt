@@ -3,7 +3,7 @@
 > VhoisAI is an Enterprise Conversation Intelligence Platform that helps businesses analyze 100% of sales calls, monitor customer conversations, automate call quality assurance, and detect revenue leakage across English, Hindi, Hinglish, and regional Indian languages.
 
 ## Core Solutions & Platform
-- [Home — Enterprise Conversation Intelligence Platform](https://www.vhoisai.in/): Unified conversation intelligence turning calls, virtual meetings, and physical rooms into revenue signals, automated QA scorecards, and compliance alerts.
+- [Home | Enterprise Conversation Intelligence Platform](https://www.vhoisai.in/): Unified conversation intelligence turning calls, virtual meetings, and physical rooms into revenue signals, automated QA scorecards, and compliance alerts.
 - [Sales Call Analytics Software](https://www.vhoisai.in/sales-call-analytics): AI sales call analytics for buying signals, pricing objections, missed follow-up detection, and rep coaching scorecards.
 - [AI Call Monitoring & Automated Call QA Software](https://www.vhoisai.in/ai-call-monitoring): Replace 2% manual call sampling with 100% automated call quality assurance, script compliance, and escalation radar.
 - [Indian Language & Hinglish Speech Analytics](https://www.vhoisai.in/indian-language-speech-analytics): Purpose-built speech analytics for mid-sentence Hinglish code-switching, regional accents, noisy call floors, and India data residency.

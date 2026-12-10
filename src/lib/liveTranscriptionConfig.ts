@@ -1,11 +1,11 @@
-/** Base stream URL — e.g. wss://api.vhoisai.in/v1/pipeline/stream */
+/** Base stream URL | e.g. wss://api.vhoisai.in/v1/pipeline/stream */
 const WS_BASE = (import.meta.env.VITE_LIVE_TRANSCRIPTION_WS_URL as string | undefined)?.trim().replace(/\/$/, "");
 
 /** Client key from CLIENT_API_KEYS (query param auth) */
 const API_KEY = (import.meta.env.VITE_LIVE_TRANSCRIPTION_API_KEY as string | undefined)?.trim();
 
 /**
- * Optional fixed language — only set when you want to force one language.
+ * Optional fixed language | only set when you want to force one language.
  * Leave unset for Sarvam auto-detect (recommended).
  */
 export const LIVE_TRANSCRIPTION_FORCED_LANGUAGE = (
@@ -27,7 +27,7 @@ export function buildLiveStreamWebSocketUrl(): string | null {
   return url.toString();
 }
 
-/** Outbound audio — pcm_f32le @ 16 kHz mono (100 ms frames) */
+/** Outbound audio | pcm_f32le @ 16 kHz mono (100 ms frames) */
 export const LIVE_AUDIO_CONFIG = {
   sampleRate: 16000,
   channelCount: 1,

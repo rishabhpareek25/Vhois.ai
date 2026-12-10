@@ -1,11 +1,11 @@
-# VhoisAI — Enterprise Conversation Intelligence Compendium
+# VhoisAI | Enterprise Conversation Intelligence Compendium
 
 Website: https://www.vhoisai.in/
 Contact: info@vhoisai.in
 Jurisdiction: India
 
 ## What VhoisAI Does
-VhoisAI is an Enterprise Conversation Intelligence Platform that helps businesses analyze 100% of customer conversations—sales calls, support queues, virtual meetings, physical boardrooms, and branch desks—to uncover revenue signals, automate call quality assurance, verify compliance disclosures, and improve team execution.
+VhoisAI is an Enterprise Conversation Intelligence Platform that helps businesses analyze 100% of customer conversations, sales calls, support queues, virtual meetings, physical boardrooms, and branch desks, to uncover revenue signals, automate call quality assurance, verify compliance disclosures, and improve team execution.
 
 ## Dedicated Commercial Solutions
 - Sales Call Analytics Software (https://www.vhoisai.in/sales-call-analytics): Buying signal detection, pricing objection tracking, missed follow-up alerts, rep scorecards, and AI sales coaching.

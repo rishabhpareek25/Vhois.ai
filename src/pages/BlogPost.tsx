@@ -67,7 +67,7 @@ function getCategoryCta(category: string): {
       badge: "Multilingual Revenue Intelligence",
       headline: "Turn your top 10% closers into your team-wide playbook",
       subcopy:
-        "Capture every discovery call, negotiation, and boardroom meeting across Hindi, Hinglish, and English—with zero manual CRM notes.",
+        "Capture every discovery call, negotiation, and boardroom meeting across Hindi, Hinglish, and English, with zero manual CRM notes.",
       primaryLabel: "Book a Sales Intelligence Demo",
     };
   }

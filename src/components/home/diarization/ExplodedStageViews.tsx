@@ -22,7 +22,7 @@ import {
 import { NAIVE_FLAT_TRANSCRIPT, SAMPLE_CONVERSATION } from "./diarizationData";
 
 /* ============================================================================
-   STAGE 01 — RAW CALL & REAL-TIME NOISE SHIELD (Fine Studio Waveform)
+   STAGE 01 | RAW CALL & REAL-TIME NOISE SHIELD (Fine Studio Waveform)
    ============================================================================ */
 function RawCallStage() {
   // 72 high-resolution studio waveform samples; exact split at index 40 (55.5%)
@@ -189,7 +189,7 @@ function RawCallStage() {
 }
 
 /* ============================================================================
-   STAGE 02 — EXPLODED SPEAKER VOICEPRINT SPLIT (1 Stream → 3 Parallel Tracks)
+   STAGE 02 | EXPLODED SPEAKER VOICEPRINT SPLIT (1 Stream → 3 Parallel Tracks)
    ============================================================================ */
 function VoiceSplitStage() {
   const tracks = [
@@ -372,7 +372,7 @@ function VoiceSplitStage() {
 }
 
 /* ============================================================================
-   STAGE 03 — WHY DIARIZATION-FIRST IS BEST PRACTICE (Instant Visual Compare)
+   STAGE 03 | WHY DIARIZATION-FIRST IS BEST PRACTICE (Instant Visual Compare)
    ============================================================================ */
 function BestPracticeCompareStage() {
   const [focus, setFocus] = useState<"both" | "naive" | "vhois">("both");
@@ -547,7 +547,7 @@ function BestPracticeCompareStage() {
 }
 
 /* ============================================================================
-   STAGE 04 — LIVE CODE-SWITCHED SPEAKER TRANSCRIPT UI
+   STAGE 04 | LIVE CODE-SWITCHED SPEAKER TRANSCRIPT UI
    ============================================================================ */
 function AttributedTranscriptStage() {
   return (
@@ -651,7 +651,7 @@ function AttributedTranscriptStage() {
 }
 
 /* ============================================================================
-   STAGE 05 — EXPLODED EXECUTIVE INTELLIGENCE BENTO DECK
+   STAGE 05 | EXPLODED EXECUTIVE INTELLIGENCE BENTO DECK
    ============================================================================ */
 function IntelligenceBentoStage() {
   return (

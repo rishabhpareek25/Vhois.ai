@@ -34,7 +34,7 @@ const CONNECT_PHASES: { phase: ConnectionPhase; label: string }[] = [
   { phase: "opening_channel", label: "Opening secure audio channel…" },
   { phase: "pipeline_warmup", label: "Warming diarization + transcription pipeline (5–15 s)…" },
   { phase: "mic_permission", label: "Requesting live microphone access…" },
-  { phase: "signal_lock", label: "Signal locked — starting live capture…" },
+  { phase: "signal_lock", label: "Signal locked, starting live capture…" },
   { phase: "streaming", label: "Live capture active" },
 ];
 
