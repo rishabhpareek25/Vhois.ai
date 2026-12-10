@@ -340,6 +340,14 @@ export default function AgentSurveillanceShowcase() {
               </Link>
             </motion.div>
 
+            <p className="text-[11px] text-gray-400 text-right leading-relaxed px-1">
+              Illustrative product preview metrics. Model your own floor using our{" "}
+              <Link to="/tools/call-qa-roi-calculator" className="text-primary-600 font-semibold hover:underline">
+                Call Center QA ROI Calculator
+              </Link>
+              .
+            </p>
+
           </div>
         </div>
 

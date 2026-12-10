@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   AnimatePresence,
@@ -145,6 +145,19 @@ export default function DiarizationExplodedShowcase() {
 
   const currentStage = STAGES[activeIndex];
   const currentMobileStage = STAGES[mobileIndex];
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    if (mq.addEventListener) {
+      mq.addEventListener("change", sync);
+      return () => mq.removeEventListener("change", sync);
+    }
+    return undefined;
+  }, []);
 
   return (
     <section
@@ -156,25 +169,27 @@ export default function DiarizationExplodedShowcase() {
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gray-200/90 to-transparent" />
 
       {/* =========================================================
-          MOBILE SECTION HEADER (Desktop heading lives inside sticky window)
+          MOBILE SECTION HEADER (Mounted only on <1024px to prevent duplicate SEO text)
          ========================================================= */}
-      <div className="lg:hidden relative pt-10 pb-3">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[180px] bg-[radial-gradient(ellipse_at_top,rgba(79,70,229,0.06),transparent_72%)] pointer-events-none" />
-        <div className="page-bleed relative z-10 text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-primary-200/80 shadow-sm text-[10.5px] font-bold uppercase tracking-[0.18em] text-primary-700 mb-2.5">
-            <Layers className="w-3.5 h-3.5 text-primary-600" />
-            <span>Speaker Diarization · End to End</span>
-          </div>
+      {isMobile && (
+        <div className="lg:hidden relative pt-10 pb-3">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[180px] bg-[radial-gradient(ellipse_at_top,rgba(79,70,229,0.06),transparent_72%)] pointer-events-none" />
+          <div className="page-bleed relative z-10 text-center max-w-3xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-primary-200/80 shadow-sm text-[10.5px] font-bold uppercase tracking-[0.18em] text-primary-700 mb-2.5">
+              <Layers className="w-3.5 h-3.5 text-primary-600" />
+              <span>Speaker Diarization · End to End</span>
+            </div>
 
-          <p
-            aria-hidden="true"
-            className="font-display font-bold text-3xl sm:text-4xl text-gray-900 tracking-tight leading-[1.08]"
-          >
-            One messy call.{" "}
-            <span className="text-gradient">Five crystal-clear layers.</span>
-          </p>
+            <p
+              aria-hidden="true"
+              className="font-display font-bold text-3xl sm:text-4xl text-gray-900 tracking-tight leading-[1.08]"
+            >
+              One messy call.{" "}
+              <span className="text-gradient">Five crystal-clear layers.</span>
+            </p>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* =========================================================
           DESKTOP EXPERIENCE: Unified 1-Window Sticky Exploded Stage
@@ -295,7 +310,7 @@ export default function DiarizationExplodedShowcase() {
                     Prev
                   </button>
                   <span className="text-[11px] font-mono text-gray-400">
-                    Layer {currentStage.num} / 05
+                    Layer {currentStage.num} / 05 · Illustrative acoustic demo
                   </span>
                   <button
                     type="button"
@@ -318,6 +333,7 @@ export default function DiarizationExplodedShowcase() {
       {/* =========================================================
           MOBILE / TABLET EXPERIENCE: Tactile Light-Mode Stage Switcher
          ========================================================= */}
+      {isMobile && (
       <div className="lg:hidden page-bleed py-6 bg-gradient-to-b from-white via-[#f8faff] to-white">
         <div className="flex items-center gap-2 overflow-x-auto pb-3 no-scrollbar">
           {STAGES.map((stage, idx) => {
@@ -390,6 +406,7 @@ export default function DiarizationExplodedShowcase() {
           <ConversionBanner />
         </div>
       </div>
+      )}
     </section>
   );
 }

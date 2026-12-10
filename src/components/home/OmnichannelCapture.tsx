@@ -212,7 +212,8 @@ export default function OmnichannelCapture() {
             <span className="text-gradient">anywhere you speak.</span>
           </h2>
           <p className="mt-2 text-sm sm:text-base text-gray-500">
-            Online calls, virtual meetings, physical boardrooms, and branch desks in one unified engine.
+            Online calls, virtual meetings, physical boardrooms, and branch desks in one unified engine.{" "}
+            <span className="text-xs text-gray-400">(Illustrative channel preview below.)</span>
           </p>
         </div>
 
